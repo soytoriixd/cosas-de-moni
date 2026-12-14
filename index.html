@@ -261,7 +261,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
     <form id="taste-form" class="admin-form">
      <label>Nombre de la mini sección<input id="taste-title" maxlength="50" placeholder="por ejemplo: series" required></label>
      <label>Contenido<textarea id="taste-body" rows="3" maxlength="700" placeholder="tus favoritos, recomendaciones u obsesiones..."></textarea></label>
-     <button class="admin-action" type="submit">Añadir mini sección</button>
+     <div class="admin-inline-actions"><button class="admin-action" type="submit" id="taste-submit">Añadir mini sección</button><button class="admin-mini" type="button" id="taste-cancel-edit" hidden>Cancelar edición</button></div>
     </form>
     <div id="taste-list" class="admin-list"></div>
    </section>
@@ -271,7 +271,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
      <label>Nombre del producto<input id="wish-title" maxlength="90" placeholder="¿qué quieres conseguir?" required></label>
      <label>Enlace del producto (Temu u otra tienda)<input id="wish-url" type="url" placeholder="https://..." required></label>
      <label>Nota opcional<input id="wish-note" maxlength="180" placeholder="color, tamaño, por qué lo quieres..."></label>
-     <button class="admin-action" type="submit">Añadir a la lista</button>
+     <div class="admin-inline-actions"><button class="admin-action" type="submit" id="wish-submit">Añadir a la lista</button><button class="admin-mini" type="button" id="wish-cancel-edit" hidden>Cancelar edición</button></div>
     </form>
     <div id="wish-list-admin" class="admin-list"></div>
     <p class="tiny">Puedes pegar enlaces de Temu, AliExpress, Amazon u otra tienda. Se abrirán en la página de la tienda; no hace falta vincular una cuenta.</p>
@@ -299,7 +299,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
      <label>O sube un archivo de audio<input id="admin-song-file" type="file" accept="audio/mpeg,audio/mp3,audio/ogg,audio/wav,audio/x-wav,audio/mp4,audio/aac,audio/webm,.mp3,.ogg,.wav,.m4a,.aac,.webm"></label>
      <p class="tiny">Puedes usar Spotify, enlaces directos a MP3/OGG/WAV/M4A o subir tu propio audio. Los enlaces de páginas como YouTube o SoundCloud no son enlaces de audio directos.</p>
      <p class="tiny" id="admin-song-upload-status" aria-live="polite"></p>
-     <button type="submit" class="admin-action">Añadir a la lista</button>
+     <div class="admin-inline-actions"><button type="submit" class="admin-action" id="admin-song-submit">Añadir a la lista</button><button type="button" class="admin-mini" id="admin-song-cancel-edit" hidden>Cancelar edición</button></div>
     </form>
     <h3>Lista de reproducción</h3><div id="admin-song-list" class="admin-list"><p class="tiny">No hay canciones añadidas.</p></div>
    </section>
@@ -331,6 +331,7 @@ const TRACK_KEY='cosasDeMoniTracksV1',POST_KEY='cosasDeMoniPostsV1';
 let tracks=[];try{tracks=JSON.parse(localStorage.getItem(TRACK_KEY)||'[]');if(!Array.isArray(tracks))tracks=[];}catch(e){tracks=[];}
 let posts=[];try{posts=JSON.parse(localStorage.getItem(POST_KEY)||'[]');if(!Array.isArray(posts))posts=[];}catch(e){posts=[];}
 let editingPostId=null;
+let editingTrackIndex=null;
 let trackIndex=0,seeking=false,externalPlayerMode=null;
 const fmt=t=>{if(!Number.isFinite(t))return '0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
 function spotifyEmbedInfo(raw){try{const u=new URL(raw);if(!['open.spotify.com','www.open.spotify.com'].includes(u.hostname))return null;const parts=u.pathname.split('/').filter(Boolean);const index=parts.findIndex(part=>['track','album','playlist','episode','show'].includes(part));if(index<0||!parts[index+1])return null;const type=parts[index],id=parts[index+1];if(!/^[A-Za-z0-9]+$/.test(id))return null;return{type,id};}catch(e){return null;}}
@@ -372,9 +373,12 @@ function renderSavedPosts(){
 renderSavedPosts();
 function renderAdminLists(){const postList=document.getElementById('admin-post-list'),songList=document.getElementById('admin-song-list');postList.replaceChildren();songList.replaceChildren();
  if(!posts.length){const p=document.createElement('p');p.className='tiny';p.textContent='Todavía no has añadido publicaciones.';postList.appendChild(p);}else posts.forEach((post,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=post.title+' · '+post.section;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>beginPostEdit(post.id));const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const removed=posts.splice(i,1)[0];if(editingPostId===removed.id)cancelPostEdit();renderSavedPosts();localStorage.setItem(POST_KEY,JSON.stringify(posts));renderAdminLists();window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));});row.append(label,edit,del);postList.appendChild(row);});
- if(!tracks.length){const p=document.createElement('p');p.className='tiny';p.textContent='No hay canciones añadidas.';songList.appendChild(p);}else tracks.forEach((track,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=track.title;const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const wasCurrent=i===trackIndex;tracks.splice(i,1);saveTracks();if(!tracks.length){audio.pause();audio.removeAttribute('src');trackIndex=0;renderQueue();}else{if(i<trackIndex)trackIndex--;else if(wasCurrent)trackIndex=trackIndex%tracks.length;loadTrack(trackIndex,false);}renderAdminLists();});row.append(label,del);songList.appendChild(row);});
+ if(!tracks.length){const p=document.createElement('p');p.className='tiny';p.textContent='No hay canciones añadidas.';songList.appendChild(p);}else tracks.forEach((track,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=track.title;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>beginTrackEdit(i));const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const wasCurrent=i===trackIndex;tracks.splice(i,1);if(editingTrackIndex===i)cancelTrackEdit();else if(editingTrackIndex!==null&&i<editingTrackIndex)editingTrackIndex--;saveTracks();if(!tracks.length){audio.pause();audio.removeAttribute('src');trackIndex=0;renderQueue();}else{if(i<trackIndex)trackIndex--;else if(wasCurrent)trackIndex=trackIndex%tracks.length;loadTrack(trackIndex,false);}renderAdminLists();});row.append(label,edit,del);songList.appendChild(row);});
  document.getElementById('stat-posts').textContent=posts.length;document.getElementById('stat-songs').textContent=tracks.length;
 }
+function beginTrackEdit(index){const track=tracks[index];if(!track)return;editingTrackIndex=index;document.getElementById('admin-song-title').value=track.title||'';document.getElementById('admin-song-url').value=track.src||'';document.getElementById('admin-song-file').value='';document.getElementById('admin-song-submit').textContent='Guardar cambios';document.getElementById('admin-song-cancel-edit').hidden=false;document.getElementById('admin-song-form').scrollIntoView({behavior:'smooth',block:'start'});}
+function cancelTrackEdit(){editingTrackIndex=null;document.getElementById('admin-song-form').reset();document.getElementById('admin-song-submit').textContent='Añadir a la lista';document.getElementById('admin-song-cancel-edit').hidden=true;const status=document.getElementById('admin-song-upload-status');if(status)status.textContent='';}
+document.getElementById('admin-song-cancel-edit').addEventListener('click',cancelTrackEdit);
 document.getElementById('admin-song-form').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!window.cmIsAdmin?.()){alert('Inicia sesión como administradora para añadir canciones.');return;}
@@ -393,7 +397,9 @@ document.getElementById('admin-song-form').addEventListener('submit',async e=>{
  try{const parsed=new URL(src);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}
  catch(error){if(status)status.textContent='Escribe un enlace válido que comience con https://';return;}
  if(!spotifyEmbedInfo(src)&&!(/\.(mp3|ogg|wav|m4a|aac|webm)(?:$|[?#])/i.test(src))){if(status)status.textContent='Ese enlace no parece ser un archivo de audio directo. Usa un enlace .mp3/.ogg/.wav/.m4a o Spotify.';return;}
- tracks.push({title,src});saveTracks();if(tracks.length===1)loadTrack(0,false);else renderQueue();e.target.reset();if(status)status.textContent='Canción añadida ♡';renderAdminLists();
+ if(editingTrackIndex!==null){const index=editingTrackIndex;tracks[index]={...tracks[index],title,src};saveTracks();if(index===trackIndex)loadTrack(trackIndex,false);else renderQueue();cancelTrackEdit();if(status)status.textContent='Canción actualizada ♡';}
+ else{tracks.push({title,src});saveTracks();if(tracks.length===1)loadTrack(0,false);else renderQueue();e.target.reset();if(status)status.textContent='Canción añadida ♡';}
+ renderAdminLists();
 });
 function beginPostEdit(id){
  const post=posts.find(item=>String(item.id)===String(id));if(!post)return;
@@ -670,27 +676,33 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
  if(noteText){noteText.textContent=note;$('note-message').value=note}
  $('note-edit-form').addEventListener('submit',e=>{e.preventDefault();note=$('note-message').value.trim();save(keys.note,note);if(noteText)noteText.textContent=note});
  // Taste mini-sections.
+ let editingTasteIndex=null;
+ function cancelTasteEdit(){editingTasteIndex=null;$('taste-form').reset();$('taste-submit').textContent='Añadir mini sección';$('taste-cancel-edit').hidden=true;}
+ $('taste-cancel-edit').addEventListener('click',cancelTasteEdit);
  function renderTastes(){
    const host=$('taste-list');host.replaceChildren();
-   tastes.forEach((t,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=t.title;const del=document.createElement('button');del.className='admin-delete';del.textContent='Eliminar';del.onclick=()=>{tastes.splice(i,1);save(keys.tastes,tastes);renderTastes();paintTastes()};row.append(label,del);host.append(row)});
+   tastes.forEach((t,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=t.title;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.onclick=()=>{editingTasteIndex=i;$('taste-title').value=t.title||'';$('taste-body').value=t.body||'';$('taste-submit').textContent='Guardar cambios';$('taste-cancel-edit').hidden=false;$('taste-form').scrollIntoView({behavior:'smooth',block:'start'});};const del=document.createElement('button');del.className='admin-delete';del.textContent='Eliminar';del.onclick=()=>{tastes.splice(i,1);if(editingTasteIndex===i)cancelTasteEdit();else if(editingTasteIndex!==null&&i<editingTasteIndex)editingTasteIndex--;save(keys.tastes,tastes);renderTastes();paintTastes()};row.append(label,edit,del);host.append(row)});
  }
  function paintTastes(){
    const page=document.querySelector('[data-section="gustos"]');if(!page)return;
    page.querySelectorAll('[data-taste-card]').forEach(n=>n.remove());
    tastes.forEach(t=>{const card=document.createElement('article');card.className='post';card.dataset.tasteCard='1';const h=document.createElement('b');h.textContent=t.title;const p=document.createElement('p');p.textContent=t.body;card.append(h,p);page.append(card)});
  }
- $('taste-form').addEventListener('submit',e=>{e.preventDefault();tastes.push({title:$('taste-title').value.trim(),body:$('taste-body').value.trim()});save(keys.tastes,tastes);e.target.reset();renderTastes();paintTastes()});
+ $('taste-form').addEventListener('submit',e=>{e.preventDefault();const item={title:$('taste-title').value.trim(),body:$('taste-body').value.trim()};if(editingTasteIndex!==null){tastes[editingTasteIndex]={...tastes[editingTasteIndex],...item};cancelTasteEdit()}else{tastes.push(item);e.target.reset()}save(keys.tastes,tastes);renderTastes();paintTastes()});
  // Wishlist with external store links.
+ let editingWishIndex=null;
+ function cancelWishEdit(){editingWishIndex=null;$('wish-form').reset();$('wish-submit').textContent='Añadir a la lista';$('wish-cancel-edit').hidden=true;}
+ $('wish-cancel-edit').addEventListener('click',cancelWishEdit);
  function renderWishes(){
    const host=$('wish-list-admin');host.replaceChildren();
-   wishes.forEach((w,i)=>{const row=document.createElement('div');row.className='admin-list-item';const a=document.createElement('a');a.href=w.url;a.target='_blank';a.rel='noopener';a.textContent=w.title;const del=document.createElement('button');del.className='admin-delete';del.textContent='Eliminar';del.onclick=()=>{wishes.splice(i,1);save(keys.wishes,wishes);renderWishes();paintWishes()};row.append(a,del);host.append(row)});
+   wishes.forEach((w,i)=>{const row=document.createElement('div');row.className='admin-list-item';const a=document.createElement('a');a.href=w.url;a.target='_blank';a.rel='noopener';a.textContent=w.title;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.onclick=()=>{editingWishIndex=i;$('wish-title').value=w.title||'';$('wish-url').value=w.url||'';$('wish-note').value=w.note||'';$('wish-submit').textContent='Guardar cambios';$('wish-cancel-edit').hidden=false;$('wish-form').scrollIntoView({behavior:'smooth',block:'start'});};const del=document.createElement('button');del.className='admin-delete';del.textContent='Eliminar';del.onclick=()=>{wishes.splice(i,1);if(editingWishIndex===i)cancelWishEdit();else if(editingWishIndex!==null&&i<editingWishIndex)editingWishIndex--;save(keys.wishes,wishes);renderWishes();paintWishes()};row.append(a,edit,del);host.append(row)});
  }
  function paintWishes(){
    const page=document.querySelector('[data-section="deseos"]');if(!page)return;
    page.querySelectorAll('[data-wish-card]').forEach(n=>n.remove());
    wishes.forEach(w=>{const card=document.createElement('article');card.className='post wishlist-item';card.dataset.wishCard='1';const a=document.createElement('a');a.href=w.url;a.target='_blank';a.rel='noopener';a.textContent=w.title+' ↗';card.append(a);if(w.note){const p=document.createElement('p');p.textContent=w.note;card.append(p)}page.append(card)});
  }
- $('wish-form').addEventListener('submit',e=>{e.preventDefault();wishes.push({title:$('wish-title').value.trim(),url:$('wish-url').value.trim(),note:$('wish-note').value.trim()});save(keys.wishes,wishes);e.target.reset();renderWishes();paintWishes()});
+ $('wish-form').addEventListener('submit',e=>{e.preventDefault();const item={title:$('wish-title').value.trim(),url:$('wish-url').value.trim(),note:$('wish-note').value.trim()};if(editingWishIndex!==null){wishes[editingWishIndex]={...wishes[editingWishIndex],...item};cancelWishEdit()}else{wishes.push(item);e.target.reset()}save(keys.wishes,wishes);renderWishes();paintWishes()});
  // Delete individual comments from the public chat.
  function renderComments(){
    const host=$('comment-admin-list');host.replaceChildren();
