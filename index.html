@@ -556,7 +556,7 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
  function paintHome(){
    const page=document.querySelector('[data-section="inicio"]');if(!page)return;
    const banner=page.querySelector('.placeholder');
-   if(banner){banner.textContent=home.banner?'':'Aquí irá tu banner';banner.style.backgroundImage=home.banner?`linear-gradient(#211a2933,#211a2933),url("${home.banner.replace(/["\\]/g,'')}")`:'';banner.style.backgroundSize='cover';banner.style.backgroundPosition='center';banner.style.minHeight=home.banner?'150px':''}
+   if(banner){banner.textContent=home.banner?'':'Aquí irá tu banner';const bannerImage=home.banner?`linear-gradient(#211a2933,#211a2933),url("${home.banner.replace(/["\\]/g,'')}")`:'none';banner.style.setProperty('background-image',bannerImage,'important');banner.style.setProperty('background-size','cover','important');banner.style.setProperty('background-position','center','important');banner.style.setProperty('background-repeat','no-repeat','important');banner.style.minHeight=home.banner?'190px':'';banner.style.width='100%';banner.style.display='block';}
    const cards=page.querySelectorAll('.post');if(cards[0]){cards[0].querySelector('p').textContent=home.description;cards[0].querySelector('b').textContent='holi, soy yo ♡'}
    if(cards[1])cards[1].querySelector('p').textContent=home.status;
  }
