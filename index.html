@@ -556,7 +556,30 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
  function paintHome(){
    const page=document.querySelector('[data-section="inicio"]');if(!page)return;
    const banner=page.querySelector('.placeholder');
-   if(banner){banner.textContent=home.banner?'':'Aquí irá tu banner';const bannerImage=home.banner?`linear-gradient(#211a2933,#211a2933),url("${home.banner.replace(/["\\]/g,'')}")`:'none';banner.style.setProperty('background-image',bannerImage,'important');banner.style.setProperty('background-size','cover','important');banner.style.setProperty('background-position','center','important');banner.style.setProperty('background-repeat','no-repeat','important');banner.style.minHeight=home.banner?'190px':'';banner.style.width='100%';banner.style.display='block';}
+   if(banner){
+     banner.replaceChildren();
+     banner.style.minHeight=home.banner?'190px':'';
+     banner.style.width='100%';
+     banner.style.display='block';
+     banner.style.padding=home.banner?'0':'25px';
+     banner.style.overflow='hidden';
+     if(home.banner){
+       const bannerImg=document.createElement('img');
+       bannerImg.src=home.banner;
+       bannerImg.alt='Banner de cosas de moni';
+       bannerImg.loading='eager';
+       bannerImg.decoding='async';
+       bannerImg.style.display='block';
+       bannerImg.style.width='100%';
+       bannerImg.style.height='190px';
+       bannerImg.style.objectFit='cover';
+       bannerImg.style.objectPosition='center';
+       bannerImg.style.borderRadius='6px';
+       banner.appendChild(bannerImg);
+     }else{
+       banner.textContent='Aquí irá tu banner';
+     }
+   }
    const cards=page.querySelectorAll('.post');if(cards[0]){cards[0].querySelector('p').textContent=home.description;cards[0].querySelector('b').textContent='holi, soy yo ♡'}
    if(cards[1])cards[1].querySelector('p').textContent=home.status;
  }
