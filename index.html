@@ -140,7 +140,19 @@ body[data-theme="dark"] .window-control.close:hover{background:#b8425d;color:whi
 body.site-background-active{background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;background-attachment:fixed!important}
 .desktop.site-background-active{background:transparent!important;background-image:none!important;box-shadow:0 5px 20px #6d4d7830}
 body[data-theme="dark"] .desktop.site-background-active{background:transparent!important;box-shadow:0 5px 20px #0008}
-</style></head><body><main class="desktop"><header class="header"><h1>cosas de moni</h1><p>ola soy monita · bienvenid@</p><div class="theme-switch" aria-label="Cambiar apariencia"><span>apariencia:</span><button type="button" data-theme-choice="light" id="theme-light">☀ claro</button><button type="button" data-theme-choice="dark" id="theme-dark">☾ oscuro</button></div></header>
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.cmSupabase = window.supabase ? window.supabase.createClient('https://vrqoeyleudidatpzroto.supabase.co','sb_publishable_717RXFaJzW2PAPwPDgpI3Q_6kworZfr') : null;
+</script>
+<style>
+.cm-auth-box{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:12px 0}.cm-auth-box h3{margin:0 0 8px}.cm-auth-box label{display:block;margin:8px 0;font-size:11px;color:var(--ink)}.cm-auth-box input{display:block;box-sizing:border-box;width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:5px;background:#fff;color:#33283b;font:12px Tahoma,Verdana,sans-serif}.cm-auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cm-auth-actions button{border:1px solid var(--line);border-radius:5px;padding:7px 10px;background:#f5eaf8;color:var(--ink);cursor:pointer;font:11px Tahoma,Verdana,sans-serif}.cm-auth-status{font-size:11px;min-height:15px;color:var(--ink)}.cm-admin-logout{margin-left:auto;border:1px solid var(--line);background:#fffaff;color:var(--ink);border-radius:5px;padding:4px 8px;cursor:pointer;font:11px Tahoma,Verdana,sans-serif}
+body[data-theme="dark"] .cm-auth-box{background:#28212f;color:#eee3f3;border-color:#80628e}
+body[data-theme="dark"] .cm-auth-box input{background:#1c1722!important;color:#f3eaf6!important;border-color:#80628e!important}
+body[data-theme="dark"] .cm-auth-box input::placeholder{color:#b69cbe!important}
+body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admin-logout{background:#493451!important;color:#f3eaf6!important;border-color:#80628e!important}
+</style>
+</head><body><main class="desktop"><header class="header"><h1>cosas de moni</h1><p>ola soy monita · bienvenid@</p><div class="theme-switch" aria-label="Cambiar apariencia"><span>apariencia:</span><button type="button" data-theme-choice="light" id="theme-light">☀ claro</button><button type="button" data-theme-choice="dark" id="theme-dark">☾ oscuro</button></div></header>
 <nav id="nav"><button class="active" data-page="inicio"><img id="ic-inicio">Inicio</button><button data-page="diario"><img id="ic-diario" alt="">Diario</button><button data-page="galeria"><img id="ic-galeria">Galería</button><button data-page="recuerditos"><img id="ic-recuerditos">Recuerditos</button><button data-page="dibujitos"><img id="ic-dibujitos">Dibujitos</button><button data-page="gustos"><img id="ic-gustos">Mis gustos</button><button data-page="deseos"><img id="ic-deseos">Lista de deseos</button></nav>
 <div class="layout"><aside class="side"><section class="window"><div class="title"><img id="music-icon">Reproductor</div><div class="body"><p style="text-align:center">now playing</p><p id="song" style="text-align:center">No hay canciones añadidas</p><audio id="music-audio" preload="none"></audio><div class="player-controls"><button id="prev-track" title="Anterior">|◀</button><button id="toggle-play" title="Reproducir o pausar">▶</button><button id="next-track" title="Siguiente">▶|</button></div><input id="music-seek" type="range" min="0" max="100" value="0" step="1" aria-label="Posición de la canción"><div class="player-time"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div><p class="tiny" id="music-help">Cuando agreguemos tus canciones, podrás reproducirlas aquí.</p><div class="queue-box"><p class="queue-heading">A continuación</p><ol id="music-queue" class="music-queue"><li class="queue-empty">Todavía no hay canciones en la cola.</li></ol></div></div></section>
 <section class="window"><div class="title"><img id="calendar-icon">Calendario</div><div class="body"><p style="text-align:center;margin:2px 0 8px">Diciembre 2026</p><div class="calendar"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span class="star">13 ★</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div><p class="tiny">Ventana fija</p></div></section></aside>
@@ -152,13 +164,13 @@ body[data-theme="dark"] .desktop.site-background-active{background:transparent!i
 <section class="page" data-section="gustos"><h2><img id="heading-gustos">Mis gustos</h2><div class="post">Favoritos y obsesiones actuales.</div></section>
 <section class="page" data-section="deseos"><h2><img id="heading-deseos">Lista de deseos</h2><div class="post">Las cositas que te gustaría conseguir.</div></section></main>
 <aside class="side"><section class="window"><div class="title"><img id="note-icon">Notita</div><div class="body"><p>Un mensajito que siempre estará aquí.</p><p class="tiny">Ventana fija</p></div></section>
-<section class="window"><div class="title"><img id="chat-icon">Chat</div><div class="body"><div class="chatmsg"><b>visitante</b><br>holiii, qué lindo blog<div class="reactions" id="r1"></div></div><div class="chatmsg"><b>moni</b><br>gracias por pasar<div class="reactions" id="r2"></div></div><p class="tiny">Mensajes y respuestas de visitantes.</p><div class="chatinput"><input id="chat-draft" placeholder="escribe un mensaje..." maxlength="240"><button id="chat-send" title="Enviar"><img id="send-icon" alt="Enviar"></button></div><div class="emoji-toggle-row"><button type="button" id="emoji-toggle" class="emoji-toggle">añadir emoji</button><span class="tiny">usa los gatitos animados</span></div><div id="emoji-picker" class="emoji-picker" hidden aria-label="Emojis de gatitos"></div></div></section>
+<section class="window"><div class="title"><img id="chat-icon">Chat</div><div class="body"><div class="chatmsg"><b>visitante</b><br>holiii, qué lindo blog<div class="reactions" id="r1"></div></div><div class="chatmsg"><b>moni</b><br>gracias por pasar<div class="reactions" id="r2"></div></div><p class="tiny">Mensajes y respuestas de visitantes.</p><div class="chatinput"><input id="chat-draft" placeholder="escribe un mensaje..." maxlength="240"><button id="chat-send" title="Enviar"><img id="send-icon" alt="Enviar"></button></div><p class="tiny" id="chat-status" hidden aria-live="polite"></p><div class="emoji-toggle-row"><button type="button" id="emoji-toggle" class="emoji-toggle">añadir emoji</button><span class="tiny">usa los gatitos animados</span></div><div id="emoji-picker" class="emoji-picker" hidden aria-label="Emojis de gatitos"></div></div></section>
 <section class="window catwindow" id="cat"><div class="title" id="catbar"><img id="pet-icon" alt=""> <span class="cat-title-text">Morita</span><div class="window-controls" aria-label="Controles de ventana"><button type="button" class="window-control" id="cat-minimize" aria-label="Minimizar" title="Minimizar">−</button><button type="button" class="window-control" id="cat-maximize" aria-label="Maximizar" title="Maximizar">□</button><button type="button" class="window-control close" id="cat-close" aria-label="Cerrar" title="Cerrar">×</button></div></div><div class="body"><img class="catpic" id="catpic" alt="Morita, gatita virtual"><p id="catstatus" style="text-align:center">hola soy morita, acariciame</p></div></section><button type="button" id="cat-restore" class="cat-restore" hidden>🐾 Mostrar a Morita</button></aside></div>
 <section id="admin-panel" class="admin-overlay" hidden aria-label="Panel de administración">
  <div class="admin-window window">
   <div class="title"><span>Panel de administración</span><button type="button" id="admin-close" class="admin-close" aria-label="Cerrar panel">×</button></div>
   <div class="body admin-body">
-   <p class="admin-note"><b>Vista previa del panel.</b> Los cambios de este prototipo se guardan en este navegador. Para que solo tú puedas administrar el blog publicado, conectaremos este panel con el inicio de sesión y los permisos de Supabase.</p>
+   <p class="admin-note">Los cambios se guardan en Supabase. Solo la cuenta autorizada puede administrar el contenido del blog.</p>
    <div class="admin-category-picker"><label for="admin-category-jump">Primero elige qué quieres administrar</label><select id="admin-category-jump"><option value="content">Publicaciones y categorías</option><option value="home-admin">Inicio y banner</option><option value="note-admin">Notita</option><option value="tastes-admin">Mis gustos</option><option value="wishlist-admin">Lista de deseos</option><option value="comments-admin">Comentarios</option><option value="calendar-admin">Calendario</option><option value="music-admin">Música</option><option value="overview">Resumen</option></select></div>
    <div class="admin-tabs"><button type="button" class="admin-tab active" data-admin-tab="content">Publicaciones</button>
    <button type="button" class="admin-tab" data-admin-tab="home-admin">Inicio</button>
@@ -175,6 +187,7 @@ body[data-theme="dark"] .desktop.site-background-active{background:transparent!i
      <label>Fecha de publicación<input id="admin-post-date" type="date" required></label>
      <label>Texto<textarea id="admin-post-text" rows="3" maxlength="1200" placeholder="escribe lo que quieras compartir..."></textarea></label>
      <label>Enlace de imagen o video (opcional)<input id="admin-post-media" type="url" placeholder="https://..."></label>
+     <label>O sube una imagen o video<input id="admin-post-file" type="file" accept="image/gif,image/png,image/jpeg,image/webp,video/mp4,video/webm,video/ogg"></label><p class="tiny" id="admin-post-upload-status" aria-live="polite"></p>
      <label class="checkline"><input id="admin-post-pin" type="checkbox"> Fijar en Recuerditos</label>
      <button type="submit" class="admin-action">Publicar en el blog</button>
     </form>
@@ -187,6 +200,7 @@ body[data-theme="dark"] .desktop.site-background-active{background:transparent!i
      <label>Tu descripción<textarea id="home-description" rows="3" maxlength="1000" placeholder="cuéntales algo sobre ti..."></textarea></label>
      <label>Tu estado actual<input id="home-status" maxlength="180" placeholder="¿qué estás haciendo o qué te gusta ahora?"></label>
      <label>URL de tu banner<input id="home-banner" type="url" placeholder="https://..."></label>
+     <label>O sube la imagen del banner<input id="home-banner-file" type="file" accept="image/gif,image/png,image/jpeg,image/webp"></label><p class="tiny" id="home-banner-upload-status" aria-live="polite"></p>
      <button class="admin-action" type="submit">Guardar cambios de inicio</button>
     </form>
     <h3>Fondo de toda la página</h3>
@@ -253,7 +267,7 @@ body[data-theme="dark"] .desktop.site-background-active{background:transparent!i
    </section>
    <section class="admin-page" data-admin-page="overview" hidden>
     <h3>Tu rinconcito</h3><div class="admin-stats"><div><b id="stat-posts">0</b><span>publicaciones</span></div><div><b id="stat-songs">0</b><span>canciones</span></div></div>
-    <p class="tiny">Desde aquí podrás gestionar tus publicaciones y la música. Más adelante conectaremos la galería, los archivos multimedia, los borradores y la autenticación de administradora.</p>
+    <p class="tiny">Desde aquí puedes gestionar tus publicaciones y la música. El contenido del blog se sincroniza con Supabase.</p>
    </section>
   </div>
  </div>
@@ -306,12 +320,30 @@ document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener(
 function renderSavedPosts(){posts.forEach(post=>{const page=document.querySelector('[data-section="'+post.section+'"]');if(!page||page.querySelector('[data-post-id="'+post.id+'"]'))return;const card=document.createElement('article');card.className='post';card.dataset.postId=post.id;const heading=document.createElement('b');heading.textContent=post.title;card.appendChild(heading);if(post.body){const paragraph=document.createElement('p');paragraph.textContent=post.body;card.appendChild(paragraph);}if(post.media){if(/\.(mp4|webm|ogg)(?:$|\?)/i.test(post.media)){const video=document.createElement('video');video.src=post.media;video.controls=true;video.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(video);}else{const img=document.createElement('img');img.src=post.media;img.alt=post.title;img.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(img);}}const stamp=document.createElement('span');stamp.className='tiny';stamp.textContent=post.date||'';card.appendChild(stamp);page.appendChild(card);});}
 renderSavedPosts();
 function renderAdminLists(){const postList=document.getElementById('admin-post-list'),songList=document.getElementById('admin-song-list');postList.replaceChildren();songList.replaceChildren();
- if(!posts.length){const p=document.createElement('p');p.className='tiny';p.textContent='Todavía no has añadido publicaciones.';postList.appendChild(p);}else posts.forEach((post,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=post.title+' · '+post.section;const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const removed=posts.splice(i,1)[0];const card=document.querySelector('[data-post-id="'+removed.id+'"]');if(card)card.remove();localStorage.setItem(POST_KEY,JSON.stringify(posts));renderAdminLists();});row.append(label,del);postList.appendChild(row);});
+ if(!posts.length){const p=document.createElement('p');p.className='tiny';p.textContent='Todavía no has añadido publicaciones.';postList.appendChild(p);}else posts.forEach((post,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=post.title+' · '+post.section;const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const removed=posts.splice(i,1)[0];const card=document.querySelector('[data-post-id="'+removed.id+'"]');if(card)card.remove();localStorage.setItem(POST_KEY,JSON.stringify(posts));renderAdminLists();window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));});row.append(label,del);postList.appendChild(row);});
  if(!tracks.length){const p=document.createElement('p');p.className='tiny';p.textContent='No hay canciones añadidas.';songList.appendChild(p);}else tracks.forEach((track,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=track.title;const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const wasCurrent=i===trackIndex;tracks.splice(i,1);saveTracks();if(!tracks.length){audio.pause();audio.removeAttribute('src');trackIndex=0;renderQueue();}else{if(i<trackIndex)trackIndex--;else if(wasCurrent)trackIndex=trackIndex%tracks.length;loadTrack(trackIndex,false);}renderAdminLists();});row.append(label,del);songList.appendChild(row);});
  document.getElementById('stat-posts').textContent=posts.length;document.getElementById('stat-songs').textContent=tracks.length;
 }
 document.getElementById('admin-song-form').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('admin-song-title').value.trim(),src=document.getElementById('admin-song-url').value.trim();if(!title||!src)return;tracks.push({title,src});saveTracks();if(tracks.length===1)loadTrack(0,false);else renderQueue();e.target.reset();renderAdminLists();});
-document.getElementById('admin-post-form').addEventListener('submit',e=>{e.preventDefault();const section=document.getElementById('admin-section').value,title=document.getElementById('admin-post-title').value.trim(),body=document.getElementById('admin-post-text').value.trim();if(!title)return;const media=document.getElementById('admin-post-media').value.trim();const chosenDate=document.getElementById('admin-post-date')?.value||new Date().toISOString().slice(0,10);const post={id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),section,title,body,media,date:new Date(chosenDate+'T12:00:00').toLocaleDateString('es-EC'),dateISO:chosenDate,pinned:!!document.getElementById('admin-post-pin')?.checked};posts.push(post);localStorage.setItem(POST_KEY,JSON.stringify(posts));const page=document.querySelector('[data-section="'+section+'"]');const card=document.createElement('article');card.className='post';const heading=document.createElement('b');heading.textContent=title;card.appendChild(heading);if(body){const paragraph=document.createElement('p');paragraph.textContent=body;card.appendChild(paragraph);}if(media){if(/\.(mp4|webm|ogg)(?:$|\?)/i.test(media)){const video=document.createElement('video');video.src=media;video.controls=true;video.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(video);}else{const img=document.createElement('img');img.src=media;img.alt=title;img.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(img);}}card.dataset.postId=post.id;const stamp=document.createElement('span');stamp.className='tiny';stamp.textContent=post.date;card.appendChild(stamp);page.appendChild(card);e.target.reset();renderAdminLists();});
+document.getElementById('admin-post-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!window.cmIsAdmin?.()){alert('Inicia sesión como administradora para publicar.');return;}
+ const section=document.getElementById('admin-section').value,title=document.getElementById('admin-post-title').value.trim(),body=document.getElementById('admin-post-text').value.trim();
+ if(!title)return;
+ let media=document.getElementById('admin-post-media').value.trim();
+ const file=document.getElementById('admin-post-file')?.files?.[0];
+ if(file){
+   const status=document.getElementById('admin-post-upload-status');
+   try{if(status)status.textContent='Subiendo archivo…';media=await window.cmUploadMedia(file,'posts');if(!media)return;if(status)status.textContent='Archivo subido correctamente.';}
+   catch(error){console.error(error);if(status)status.textContent='No se pudo subir el archivo. Revisa el formato y vuelve a intentarlo.';return;}
+ }
+ const chosenDate=document.getElementById('admin-post-date')?.value||new Date().toISOString().slice(0,10);
+ const post={id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),section,title,body,media,date:new Date(chosenDate+'T12:00:00').toLocaleDateString('es-EC'),dateISO:chosenDate,pinned:!!document.getElementById('admin-post-pin')?.checked};
+ posts.push(post);localStorage.setItem(POST_KEY,JSON.stringify(posts));window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));
+ const page=document.querySelector('[data-section="'+section+'"]');
+ if(page){const card=document.createElement('article');card.className='post';const heading=document.createElement('b');heading.textContent=title;card.appendChild(heading);if(body){const paragraph=document.createElement('p');paragraph.textContent=body;card.appendChild(paragraph);}if(media){if(/\.(mp4|webm|ogg)(?:$|\?)/i.test(media)){const video=document.createElement('video');video.src=media;video.controls=true;video.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(video);}else{const img=document.createElement('img');img.src=media;img.alt=title;img.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(img);}}card.dataset.postId=post.id;const stamp=document.createElement('span');stamp.className='tiny';stamp.textContent=post.date;card.appendChild(stamp);page.appendChild(card);}
+ e.target.reset();if(document.getElementById('admin-post-upload-status'))document.getElementById('admin-post-upload-status').textContent='';renderAdminLists();
+});
 // Morita: acariciar pasando suavemente el cursor; tocarla con clic la hace enfadar.
 const catpic=document.getElementById('catpic'),catstatus=document.getElementById('catstatus');
 let mood='normal',blinkTimer=null,actionTimer=null,petTimer=null,manualUntil=0;
@@ -362,6 +394,7 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
 <script>
 (() => {
  const emojiAssets = [{"name": "nukoAngry18", "data": "data:image/gif;base64,R0lGODlhFAAUAMQSADMpKWZJScykpP+2tsyRke4tLbgiImKs///NzTMkJP8dHf+1tbEGBpmZmWZmZszMzDMzM////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJFAASACwAAAAAFAAUAAAFrKAkjuSoMNJZis2aMo1aNo9DKifzMDjKRjUSY9gADn2SIhAyiyxJDucSQu1Je6KodDs8RXIorRNBLiNOjtMDchAjFosAHD6MDNcSLQAuJywScwARBwdMDoQIgHKAgH8Ig4USbAcACQkECQYJiwkAB0+SAw4OfAUFjQijVCQQUQ4CAgAAsAKjEUwlDhA1VA++rWu4Jb1Svr/CK7ZboC55xs94zZJU1MDI0lCrIyEAIfkEBRQAEgAsAAAAABQAFAAABamgJCnMWIpoqpKmijapQjINI5/vA6FM30SPHk7006l+wF0KaRyRItAbZApxQJOS3nPGuHodTceWgSibEREr9tCL9BaBhVyOhj4OksMhApDHCQsJcwB2O2oIgnGCgoEIekYQEQcACQkECQYJigkAj0oQAwMIfgUFjAihTSJTDq0CAAACsg+tSipWVA+6VRG2KlNeuru+v5FfDsQuYMK0vS63OlTIybdTzyghADs="}, {"name": "nukoAngry8", "data": "data:image/gif;base64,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"}, {"name": "nukoAshamed", "data": "data:image/gif;base64,R0lGODlhFAAUAKIHAP///zMzM8zMzP/R0WZmZv+3t5mZmQAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJFAAHACwAAAAAFAAUAAADeHi63M7mqfgMIBUEZ28WGwQAYNOVCzGSQeuqI3rA60rH4T0O/EXQJRVvWCgOh6zZoBAgFJ3FYrMwCC5bBZVAIw1QS4HjQBXQiKuh8grEriUXLYF8TgeFGq643CXAOMhrc2V+f2oxe4QPAXV7Eil2LQQyEgQtKZYLCQAh+QQJFAAHACwAAAAAFAAUAAADcHi63P4wGgkNIM8GZ28GwsZ0YUOKCgGsYeC6KovGa23X5UHXQ7/LOkBvWCgOCMgeaEMYFJ+Ep7QwKDVfBZUAECi+qpvA0Mfljnu5gC3EvuUULoF8Tm89XnH5S4B5ENQ4en0QAXV6ESktMG8QfzMuDAkAIfkECRQABwAsAAAAABQAFAAAA3Z4utzO5qn4DCAVBGdvFhsEAGDTlQsxkkHrqiN6wOtKx+ENDDxP/KuSqjcoEApI4oA1G/yOKoEG+RwIBy6jZlpwWTcBJWis/CoCtXRadmgJ3vA4KNRwud8uAcahQsfgaHt8fn8ggg8BcngSKXMtBGwPBC0plAsJACH5BAkUAAcALAAAAAAUABQAAAN8eLrczuap+AwgFQRnbxYbBABg05ULMZJB66ojesDrSsfhDQw8T/yrkqo3KBiNxAFrVjwWCE7nQDhwPUkao2u6CSRVAU2SqwgHAyBBbbloCd7wOKjF6LrQb1e+DVCAg3BhGAdhITNmMXmDhBp1cnt1DQRzLZOGEgR0fpoHCQAh+QQJFAAHACwAAAAAFAAUAAADe3i63M7mqfgMIBUEZ28WGwQAYNOVCzGSQeuqI3rA60rH4Q0MPE/8q5KqNygYjcQBa1Y8FghO50A4cD1JGqNrugkkVQFNkqsIBwMgQW25aAne8Dio5XC53y58O6UJwsMYB2EMBGYxeIFhIW1yemUaDQRzLZKLgg6Fi5kLCQAh+QQJFAAHACwAAAAAFAAUAAADeHi63M7mqfgMIBUEZ28WGwQAYNOVCzGSQeuqI3rA60rH4T0O/EXQJRVvWCgOh6zZoBAgFJ3FYrMwCC5bBZVAIw1QS4HjQBXQiKuh8grEriUXLYF8TgeFGq643CXAOMhrc2V+f2oxe4QPAXV7Eil2LQQyEgQtKZYLCQAh+QQFFAAHACwAAAAAFAAUAAADcHi63P4wGgkNIM8GZ28GwsZ0YUOKCgGsYeC6KovGa23X5UHXQ7/LOkBvWCgOCMgeaEMYFJ+Ep7QwKDVfBZUAECi+qpvA0Mfljnu5gC3EvuUULoF8Tm89XnH5S4B5ENQ4en0QAXV6ESktMG8QfzMuDAkAOw=="}, {"name": "nukoBackFlip", "data": "data:image/gif;base64,R0lGODlhFAAUAKIFAJmZmWZmZszMzDMzM////////wAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJZAAFACwAAAAAFAAUAAADa1i63M7gqfgACZUMZ28WG0QQYNOVSzCSQ+uqI1rAa72qKG3v+KbvuxJsAPsRYz7W4ELSjFoCVmEpiDKXy1gUlUWCrCvZdFAtm6uthwuKhmIcqq55+W7Ea2VsJUA+g9ISAX8tgiESM4CIhgUJACH5BAkyAAUALAAAAAAUABQAAANiWLrc/jDKCCgEJDw8HM4bIXTMNzYmqQREOw4wzLrq3N54JpJ27rOnns8XbA1mwiOtAITpBISBcQA9SQVQnVTqqpK4tFH2dlrAsOg0FvaInddnjYPlJI+im8DxJYtJ9DVsCwkAIfkECQoABQAsAAAAABQAFAAAA21YWrCu7UESJCNDAkLtFpmzEeAzlkvAkUPrqipaqGttByht72tJDzQdB8jxsQYUEmY4ELBmJGcSiSw6S9Ves7lDZXk9WaElKJvPoNDDRS67BJUHLGumegKBr7tlWTTRYhY4bIN9KXwKeWqGjAsJACH5BAkKAAUALAAAAAAUABQAAANeWLrc/jCOEdassQwR5uSZxgWkIHiPRwTESpzmxAwtTZLv9J4KXbfAnC+nCW5MseCrMqx5mi0QVEmVUq9AUBGr1G6XT10U04sCGj7BefZaN1hqx8bNCMQf9EY+xO8vEgAh+QQJCgAFACwAAAAAFAAUAAADXFi63P4wtkELHdLeS3AcQRgQwtBJIEGMZflwIntNVKnebbWYN4+bApfl1uv5SJijUUkKDInQqMDJjBKnT6sVm9XinArfdEP5MngCwESVXrcdLPXk3QjQG/JHXpEAACH5BAUUAAUALAAAAAAUABQAAANiWLrc/jDKCCgEJDw8HM4bIXTMNzYmqQREOw4wzLrq3N54JpJ27rOnns8XbA1mwiOtAITpBISBcQA9SQVQnVTqqpK4tFH2dlrAsOg0FvaInddnjYPlJI+im8DxJYtJ9DVsCwkAOw=="}, {"name": "nukoBlanket", "data": "data:image/gif;base64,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"}, {"name": "nukoBlushJump", "data": "data:image/gif;base64,R0lGODlhFAAUALMIAJqamv8AQP8AgP/A/2dnZzQ0NMzMzP///////wAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh/wtYTVAgRGF0YVhNUDw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDkuMS1jMDAyIDc5LmE2YTYzOTY4YSwgMjAyNC8wMy8wNi0xMTo1MjowNSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDI1LjkgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjk5MjZEMTVBODYzQTExRUZBMzdEQ0FDNzQ3Njc0OTI4IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjk5MjZEMTVCODYzQTExRUZBMzdEQ0FDNzQ3Njc0OTI4Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6OTkyNkQxNTg4NjNBMTFFRkEzN0RDQUM3NDc2NzQ5MjgiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6OTkyNkQxNTk4NjNBMTFFRkEzN0RDQUM3NDc2NzQ5MjgiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4B//79/Pv6+fj39vX08/Lx8O/u7ezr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"}, {"name": "nukoByeBye3", "data": "data:image/gif;base64,R0lGODlhFAAUAKIGAP///zMzM8zMzGZmZpmZmf/OzgAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJMgAGACwAAAAAFAAUAAADbGi63M7kqfgIGBUEZ28WGwQAYNOVyzCSQeuqI2rAa72qKG3v+KbvuxIsAPsRYz5AoXUhaUatAssQUEqb1eqoIEVpkSCBTUYNCM7oNCjUcLXQLnIKtEoP5Ir7l3Q2sxlxamt/DXoveIUtKYoLCQAh+QQJFAAGACwAAAAAFAAUAAADa2i63M7kqfgIGBUEZ28WGwQAYNOVyzCSQeuqI2rAa72qKG3v+KbvuxIsAPsRYz5AoXUhaUatAssQUEqb1epoMAigtEiQ4KYJKVqCtHo9kDFc6LTLnQKt1q5HG0ySS6hxa3QOey+DDV1miQwJACH5BAUKAAYALAAAAAAUABQAAANuaLrczuSp+AgYFQRnbxYbBABg05XLMJJB66ojasBrvaoobe/4pu+7EiwA+w0GAdYMUGhdSJqRKllKFgrSaPJJDW1jAZBglAyHFC2Ber02nxmutDr9ZgxAq3ZLcv+S5hIGLmxtgQp9LzJ8e4eMCgkAIfkEBQoABgAsAwAJAA4ABQAAAxdoujsRBoQCmBpmWjvELNsSCF4VKqOSAAAh+QQFCgAGACwMAAkABQAFAAADDAgwEzrArahcEOKGBAAh+QQJCgAGACwOAAkABgAFAAADDhgG1lBtjFfmVAAoI4RKACH5BAUKAAYALAAAAAAUABQAAAMjaLrc/jDKSau9OOvNxgiAEFgDAIqkGY4VGKDWG7Bcbd+4lAAAIfkEBQoABgAsDAAJAAUABQAAAww4EQMdhQkYxQTThgQAIfkEBQoABgAsDAAJAAUABQAAAwwIMBM6wK2oXBDihgQAIfkECQoABgAsDgAJAAYABQAAAw4YBtZQbYxX5lQAKCOESgAh+QQFCgAGACwAAAAAFAAUAAADI2i63P4wykmrvTjrzcYIgBBYAwCKpBmOFRig1huwXG3fuJQAACH5BAUKAAYALAwACQAFAAUAAAMMOBEDHYUJGMUE04YEACH5BAUKAAYALAwACQAFAAUAAAMMCDATOsCtqFwQ4oYEACH5BAkKAAYALA4ACQAGAAUAAAMOGAbWUG2MV+ZUACgjhEoAIfkEBQoABgAsAAAAABQAFAAAAyNoutz+MMpJq704683GCIAQWAMAiqQZjhUYoNYbsFxt37iUAAAh+QQFFAAGACwDAAkADwAHAAADG2i6bGHAlPCaosVaMEbVCgd8oDAIYBMIpIY6CQA7"}, {"name": "nukoCatHeart", "data": "data:image/gif;base64,R0lGODlhFAAUAKIHAP///zMzM8zMzGZmZpmZmf9zqP+ysgAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQFMgAHACwAAAAAFAAUAAADZXi63P4QkjgfAcOC4C7WAsd4YUOKygCsYeC6KovGa21jQHnQd6+WvF4PuArEgkbZLufCCTbFwLMUyD1x1SprKtLKQteaTuESmM/o1uNVNr8iZNoZlnkE5+PGQKBSSdUQdAMDbAwJACH5BAUKAAcALAMACQAMAAUAAAMSeHqzDoABcYKCrmYnQqcbJDoJACH5BAUKAAcALAMACQAMAAUAAAMUeHqwHoON1g50R2A3AwhbFgijkwAAIfkEBQoABwAsAwAJAAwABQAAAxJ4erMOgAFxgoKuZidCpxskOgkAIfkEBTIABwAsAwAJAAwABQAAAxR4erAeg43WDnRHYDcDCFsWCKOTAAAh+QQJFAAHACwAAAIAEwAMAAADHni63P4wxlLkozbrzccGwDEAwhEoYHZyQtCWGihDCQAh+QQJFAAHACwAAAAAFAAUAAADYHi63P4wxlIObWTSuwgYj7cx3hcCQkUCaICxgrsMbBvcNw3Lh17/NVpM4QMaha6i0ThUfpa7HsBwewoAAdbN0DpkDdxnNssCd70/rxo4XNwEcPgifnvU3wIvT8Lv+/8LCQAh+QQJFAAHACwAAAAAFAAUAAADani6vFXntemehbRdm+eeRMc1BDBQJcaUJgoIAQm88TrDzDDTQd/rt9oBuCvudLihcXmkKZlQHBFqlDKnRVxgZuiZXoBtOGBIbg2GmW4rFqCFh55gDqvTfxOffK5PTgYCOmt8cA0/A4h6DAkAIfkECRQABwAsAAAAABQAFAAAA2t4utz+EJI4HwHDguAu1kJRMJ7AkQAQjsqQqkEsu6m50G/+uvaB60Ae55ci5mwuQwyj2qRiBpgPYIgyA85UVYo9BkwCYK8LFJ8UMYF6zTadGbK0WhZB49axQeZBxPccAwIuLl9uEXl6A3EMCQAh+QQJFAAHACwAAAAAFAAUAAADbXi63P4wxlIObWTSuwgYj7cx3hcCQkUCaICxgrsMbBvcNw3Lh17/NVpM4QMaha6i0ThUfpa7HsBwewoAAdbN0DpkDdxnNssCd72/mBo4XNwE8Lg8xmPg3vD7APRQxgNtDgMCNDSAdBE5ewN3DAkAIfkECRQABwAsAAAAABQAFAAAA2p4urxV57XpnoW0XZvnnkTHNQQwUCXGlCYKCAEJvPE6w8ww00Hf67faAbgr7nS4oXF5pCmZUBwRapQyp0VcYGbomV6AbThgSG4NhpluKxaghYeeYA6r038Tn3yuT04GAjprfHANPwOIegwJACH5BAkUAAcALAAAAAAUABQAAANseLrcVS3KJ4lUtoKhQyTApgkeAwJkc6bLEKJBLLshe9Bv/rosrv88jy80zKVchtgGBQiEYgbYDWCILp3OUFWafZG+P1b3p7MdYoK0ek0qNWTotOyyCODUsQFHMsSbGQMCLi4Bcm4ReXoDcAwJACH5BAUyAAcALAAAAAAUABQAAANleLrc/hCSOB8Bw4LgLtYCx3hhQ4rKAKxh4Loqi8ZrbWNAedB3r5a8Xg+4CsSCRtku58IJNsXAsxTIPXHVKmsq0spC15pO4RKYz+jW41U2vyJk2hmWeQTn48ZAoFJJ1RB0AwNsDAkAOw=="}, {"name": "nukoCatLick", "data": "data:image/gif;base64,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"}, {"name": "nukoCryALot", "data": "data:image/gif;base64,R0lGODlhFAAUAKIHAP+srGrl/5mZmWZmZszMzDMzM////////yH/C05FVFNDQVBFMi4wAwEAAAAh+QQJFAAHACwAAAAAFAAUAAADgXga2v6BOfHmkkqYcXA2hRNpm8hoRHiRaTMasKoMsJEWOE7T7Vz/wMGgRwMBgQVYq2jcIGutSCDHM+akoYBNSksmsQapNgnCAXCxmBhdSAHebUIKJD6QzXD5vFC3x3JtOXRSDYJKeleEDmSHPR0eCnF6cjIRFUOAmC6QBwM4DZ6VCQAh+QQJFAAHACwAAAAAFAAUAAADgXga2n7syTlDFLDFgyGznDFMglF4TSmiqUGcjvqCimpqg6G/Rd/nuVcjpysadYOB8EAsHI9O14loQkKLwqAvWPURpEyDxZJzOscBcNTXA/R03sBJvi4A7gXCC17YmNk9entzfnx5ej43NAqJWIg9LA6HgogaG0M8P0uRQ5AKA54QCQAh+QQJFAAHACwAAAAAFAAUAAADfHi6sf4MtgiXqOq+JsyoXXFMmeEpQcMZhDiWrJjChqsMZlzsO463C1whR8wNgQecaegpMmNJXeFXq+0I0F8qIKxuCQHgIEDk7YopGZlXXF63gXONQK+3lvDD8Gqv7/N6bgV+Z2okbDmEhg+DfUgoEAMtPJI2Mw8DO0GaKAkAIfkEBRQABwAsAAAAABQAFAAAA38Yt6v87QUHYz3zCJj11cYQZYJRYJNShldJFKlqGC+0ms8w00Xv67raQrcrFgcDIbFgNDJ5B6JpJp09DYHTIPDqBac+AjSY0jGZKXEtYPW52wUCwdGzyu/yZw+zOMfxd2cVej2BdScpDD5FhjCJD3+AJygUDElulw0dOXtDnRgJADs="}, {"name": "nukoEmbarrassedDrop", "data": "data:image/gif;base64,R0lGODlhFAAUAPMAADExMWNjY3t7e2PO//+czs7OztbW1v///2P/AAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAkUAAgAIf8LTkVUU0NBUEUyLjADAQAAACwAAAAAFAAUAAAEhRDJSauloQ609xWHQHXCUFZgOHKl4U2pkUndMbhUehhCX5Y22wyhOxiNg2ByMAscn0ilTYZwQq82wC1jfQKwU+4BQB4fCmbydyf2pq9UIoFgLHwB6ON8SBQY/oCBPHwTAYZOBYmHBYQSAYxHiYoHjVWUUJOVVY+SkoYXhYyHj5qFn46nEhEAIfkECRQACgAsAAAAABQAFACDMTExY2Nje3t7AGPOY87//5zOzs7O1tbWzv//////AAAAAAAAAAAAAAAAAAAAAAAABIhQyUmrvViNGypR37dVQiJQoUAMyCiVJgqqrKvARyeFCUusr4TwICiqVD3EbwQTOhMEKHRAlQSe2KgWmlNcsWAogND9PgFhbucKaCfQhvfbnShj0Xhw91YoCA14cU59Oi8CB4iJikSFFAGPVwaSkAmNE1dmfwaYGI+Sn5OWFQGbkKSio4+XqhMRACH5BAkUAAoALAAAAAAUABQAgzExMWNjY3t7ewBjzmPO//+czs7OztbW1s7//////wAAAAAAAAAAAAAAAAAAAAAAAASFUMlJq704h0pU75eQCNQnEMJQiWPpnYdKsccmfQkxILLCJgeB8HTK7Xq/hFJJyCV2BJ0isKwynVAp1co1DgabbRXQzdWmCYA6nTCw1WRg2Equc8++QkFpqLuXejYSQgeFhodBghQBjFQGj40JihNUYnwGlRiMj5yQkxUBmI2hn6CMlKcTEQA7"}, {"name": "nukoHiding2", "data": "data:image/gif;base64,R0lGODlhFAAUAKIFAP///2ZmZjMzM5mZmczMzP///wAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQFZAAFACwAAAAAFAAUAAADPChDzBMlyllUc5BSe5/eS5d9Edd4ZBmeI2liqXoRaPrS7XfX7grHu5wmGKv4cEUi8MjTMYWgWXP4TFZjCQAh+QQFMgAFACwHAA8ABAADAAADBlgiCsCrJAAh+QQJMgAFACwJAAEABQAOAAADHTi1BbrAQdliqOBGG4QVApEBhBhsgBcJBQEuLJMAACH5BAkyAAUALAAAAAAUABQAAAM7WLrc/mzAWQKQ1NmbmSAA1xXCFwLBeJ5pt7LdFghhS6FACdoTDhC7jmklcL2KHSCwNCKVkM2odEqtOhIAIfkECWQABQAsAAAAABQAFAAAA2goQ8wTJcpZVHNwDmrvmwGwSV3zSaFILl5WEYAalZhgC3Cc0cQT/78dy5QCBitDjE4n0CEvvRAsZJs+W4BmigGA8B44nFFwJRp/5DIGSrCtoOCbe/K1ZSnvS/OOnyV7c31qUYJ5RIURCQAh+QQFCgAFACwAAAAAFAAUAAADUihDzBMlyllUc5BSe5/eS5d9Edd4pSCAF4Gu5WRiclyG5xjDFU6rwIpk5tLZbi0PUMUSkYa+YmXZzGl4vSRkueIRUUMh0hkWZ8leWRQcVGufkQQAOw=="}, {"name": "nukoNod", "data": "data:image/gif;base64,R0lGODlhFAAUAPIFADEwMWNlY5yanM7Pzv/7/////6usrQAAACH5BAkKAAYAIf8LTkVUU0NBUEUyLjADAQAAACwAAAAAFAAUAAADc2i63M7iqfgECZUAZ28eG0QQYNOVSzCSQOuqI2rAa72qKG3v+AYXBKANKCypCkigLgk0sgAXkmbUGrAM0MFAOYUGtVdsDUS2ybAArXqtbT1ccPgA41Bl2VB6I1CAJtUABXoQAWlsIG4SAYguZw+FITOJCgkAIfkECQoABgAsAAAAABQAFAAAA21outz+MAoJBQnPAmdvJsPGdGFDikpArCHguiqLxmttX6BI37xaxgVC8BYc/oSFpDKJZB6Vq10zZwDkrD6CVQsYUKs2lXVbKy1cg3S3m1ajGK94fIBxBApWZRtQqJsCbG1ubw0BLS9mEYAzLgwJACH5BAkKAAYALAAAAAAUABQAAANzaLrczuKp+AQJlQBnbx4bRBBg05VLMJJA66ojasBrvaoobe/4BhcEoA0oLKkKSKAuCTSyABeSZtQasAzQwUA5hQa1V2wNRLbJsACteq1tPVxw+ADjUGXZUHojUIAm1QAFehABaWwgbhIBiC5nD4UhM4kKCQAh+QQJCgAGACwAAAAAFAAUAAADbWi63P4wCgkFCc8CZ28mw8Z0YUOKSkCsIeC6KovGa21foEjfvFrGBULwFhz+hIWkMolkHpWrXTNnAOSsPoJVCxhQqzaVdVsrLVyDdLebVqMYr3h8gHEEClZlG1ComwJsbW5vDQEtL2YRgDMuDAkAIfkECQoABgAsAAAAABQAFAAAA3NoutzO4qn4BAmVAGdvHhtEEGDTlUswkkDrqiNqwGu9qiht7/gGFwSgDSgsqQpIoC4JNLIAF5Jm1BqwDNDBQDmFBrVXbA1EtsmwAK16rW09XHD4AONQZdlQeiNQgCbVAAV6EAFpbCBuEgGILmcPhSEziQoJACH5BAkKAAYALAAAAAAUABQAAANzaLrczuKp+AQJlQBnbx4bRBBg05VLMJJA66ojasBrvaoobe/4BhcEoA0oLKkKSKAuCTSyABeSZtQasAzQwUA5hQa1V2wNRLbJsACteq1tPVxw+ADjUGXZUHojUIAm1QAFehABaWwgbhIBiC5nD4UhM4kKCQAh+QQJCgAGACwAAAAAFAAUAAADc2i63M7iqfgECZUAZ28eG0QQYNOVSzCSQOuqI2rAa72qKG3v+AYXBKANKCypCkigLgk0sgAXkmbUGrAM0MFAOYUGtVdsDUS2ybAArXqtbT1ccPgA41Bl2VB6I1CAJtUABXoQAWlsIG4SAYguZw+FITOJCgkAIfkECQoABgAsAAAAABQAFAAAA3NoutzO4qn4BAmVAGdvHhtEEGDTlUswkkDrqiNqwGu9qiht7/gGFwSgDSgsqQpIoC4JNLIAF5Jm1BqwDNDBQDmFBrVXbA1EtsmwAK16rW09XHD4AONQZdlQeiNQgCbVAAV6EAFpbCBuEgGILmcPhSEziQoJADs="}, {"name": "nukoNoHeadShake", "data": "data:image/gif;base64,R0lGODlhFAAUAKIFAP///zMzM8zMzGZmZpmZmf///wAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJCgAFACwAAAAAFAAUAAADa1i63M7kqfgIGBUEZ28WGwQAYNOVyzCSQeuqI1rAa72qKG3v+KbvuxIsAPsRYz5W4ELSjFoCVmEpiDKXy1gUlUWCrCvZNFAtm6uthwuKhmIcqq55+W7Ea2VsZUA+g9ISA38tgiESM4CIhgUJACH5BAkKAAUALAAAAAAUABQAAANqWLrcvuSp+AgYFQRnbxYb04HNGCoDoIJB26brCcNqTZNFOtC1DZO8nrAG1MyEgdsmJRBcAM5ArwndSKkpqZToxG2rIKcQp2g1z+hm6+Eyq90YR5ar9sg10/pJNAik33sNAywvZBJ9MmsLCQAh+QQJCgAFACwAAAAAFAAUAAADaFi63N7kqfgIGBUEZ28WG9OBEACQy2CeQeuqZqjAJr1e8bwO9n0NoZ5vGFwFaLajRicQ3FTOwCmqkDafmuxVJvWBvitUNdAsm5uth6tVfj1U3Sna44Df2ksO8IxOSwYgL2J/fgVAMgUJACH5BAkKAAUALAAAAAAUABQAAANqWLrcvuSp+AgYFQRnbxYb04HNGCoDoIJB26brCcNqTZNFOtC1DZO8nrAG1MyEgdsmJRBcAM5ArwndSKkpqZToxG2rIKcQp2g1z+hm6+Eyq90YR5ar9sg10/pJNAik33sNAywvZBJ9MmsLCQAh+QQJCgAFACwAAAAAFAAUAAADaFi63N7kqfgIGBUEZ28WG9OBEACQy2CeQeuqZqjAJr1e8bwO9n0NoZ5vGFwFaLajRicQ3FTOwCmqkDafmuxVJvWBvitUNdAsm5uth6tVfj1U3Sna44Df2ksO8IxOSwYgL2J/fgVAMgUJACH5BAUKAAUALAAAAAAUABQAAANqWLrczuSp+AgYFQRnbxYbBABg05XLMJJB66ojWsDXasMoPND2uLOznrBXggV0vWNsoxIIfCTNygkMkJ41qzX2RG2XIOw0pGg5z2hn6+Eyq80Yh+qLtsYbc9tZWxkE0m9kciAvMhJ+ZIgMCQAh+QQFCgAFACwEAAYADAAFAAADDlgF2goDMOcmvdiFkHcCACH5BAUKAAUALAAAAAABAAEAAAMCWAkAIfkEBQoABQAsAAAAAAEAAQAAAwJYCQA7"}, {"name": "nukoPanic", "data": "data:image/gif;base64,R0lGODlhFAAUAKIHAP///zMzM8zMzGZmZj/C/5mZmf+vrwAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJFAAHACwAAAAAFAAUAAADg3i63M6FEfhOAUMRMMkNzoUt0+EBAggBqKpxLTOwbWAH2xYrM+2zul3vR6SlDrPBcMhSso5OjFQACEinoIG1KrV6WdZjILVNGQI9m2CtGlNRA4NhuD4u1Ov4vE4m3W9obGoZJhw8XE91VoQmCzNbiSlVDwVafIo2FUhkNgN2mlouoQwJACH5BAkUAAcALAAAAAAUABQAAAN8eLrcfuTJCEEsExOrLhjPFkBMAXzORghjebKNCi/DCbBBHmzW3R41m7DXmwWHQgLPB/wcj6dBECaNfm6AwPVK1Wav2vBJCwvgXgFDbmwWzNqvgUFtc88UObtcbcc9dHtmOgIgDjUBgXZhDwUDZo59OhJAODkDdxKOP5oMCQAh+QQJFAAHACwAAAAAFAAUAAADgXi63P6KQFcWAVLWF8A+Ejh4TiCQzHWhiwmwIPZ+h/sOQZ4T5932r6AwOFDYhkhirTcYCZ2AZnQZvQE6p5GzSe1cv52RN1A0CQS5V85gy6GNZ2DAYBj0zoFIzYyn2/F5MSE6aH6ERXoKYoV1eFcPBTh4f2g5E3Y6ZG8TBziBnZYLCQAh+QQFFAAHACwAAAAAFAAUAAADgni63H5ElSdVhIAEMB3h36UJ3POBTECWTMgqKiAPQV27wLDEci+fJ92B5+sBezreYFAcED7L3JDEzAE2VGsuSdpcvxumN8AVCGqzgIFXO8PMq5zBMFiZAykVfDCv3/EONmY0NipCDWI9cGdSDomKd1cPBTSLcDYUB3WFm5kKhAugCwkAOw=="}, {"name": "nukoRollingLaughing", "data": "data:image/gif;base64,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"}, {"name": "nukoSleepingTurning2", "data": "data:image/gif;base64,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"}, {"name": "nukoStar2", "data": "data:image/gif;base64,R0lGODlhFAAUALMPABj7+PO7AAbOyP+Ojv/aSQXb0//GAAXbuv/FBf+oBZmZmWZmZszMzP///zMzM////yH/C05FVFNDQVBFMi4wAwEAAAAh+QQJMgAPACwAAAAAFAAUAAAEd/DJSaul6sp8VVtd41jeFzIj1jRoVbbTsrJObcsr/OBzP8swnm8IHAmHwxbOgTsyc0aa48MSrWoM2mPKyFKn01wWFoaivDPd1tFtu7u1i62WgNs07DChfk5ZpgkJCAgEe2B4WIJ7KHEaOwwIgQQLahcLgRKBjRIRACH5BAkKAA8ALAAAAAAUABQAAASc8MlJE53manuNv8qUENwTPhmlNIs0cqujreyTIARpNoxcJcAbAkcKlh6LRiIwbOaeid4kqWQ6CcMEz0dtVJtNbVLa9QrDXi/Z60jeAjdSWy0bO5QIOF7O2D7uPQ5LCXeCcg4OUn8NgkAOA4lKQIw+EoiEPZAMmwxalSiWgYmbiImfKX93aZyIGB4ff5yynxKoSKJtihS2C60SvZ8RACH5BAkKAA8ALAAAAAAUABQAAASb8D0jqzw2S6qx3kZoKNUBeA+ZUUqzXKfUOmvrPkcBxC1DW4dgsEDcCYOWReMgIDp30IOvolw2nwDioTF9VBtWp3OrnH7BOfEWzKVVHcqcIHeCg83tZWGurzPaDw5tDkwHgoR1Dg5dh0IOA4tLQQ2KFoqGPpAMmwxbPxmLioubol0aimxcpA4cH6OcpCIfXj6iC1OtGguVErufDxEAIfkECQoADwAsAAAAABQAFAAABJzwyUkTneZqe42/ypQQ3BM+GaU0izRyq6Ot7JMgBGk2jFwlwBsCRwqWHotGIjBs5p6J3iSpZDoJwwTPR21Um01tUtr1CsNeL9nrSN4CN1JbLRs7lAg4Xs7YPu49DksJd4JyDg5Sfw2CQA4DiUpAjD4SiIQ9kAybDFqVKJaBiZuIiZ8pf3dpnIgYHh9/nLKfEqhIom2KFLYLrRK9nxEAIfkECQoADwAsAAAAABQAFAAABJvwPSOrPDZLqrHeRmgo1QF4D5lRSrNcp9Q6a+s+RwHELUNbh2CwQNwJg5ZF4yAgOnfQg6+iXDafAOKhMX1UG1anc6ucfsE58RbMpVUdypwgd4KDze1lYa6vM9oPDm0OTAeChHUODl2HQg4Di0tBDYoWioY+kAybDFs/GYuKi5uiXRqKbFykDhwfo5ykIh9ePqILU60aC5USu58PEQAh+QQFCgAPACwAAAAAFAAUAAAEnPDJSROd5mp7jb/KlBDcEz4ZpTSLNHKro63skyAEaTaMXCXAGwJHCpYei0YiMGzmnoneJKlkOgnDBM9HbVSbTW1S2vUKw14v2etI3gI3UlstGzuUCDheztg+7j0OSwl3gnIODlJ/DYJADgOJSkCMPhKIhD2QDJsMWpUoloGJm4iJnyl/d2mciBgeH3+csp8SqEiibYoUtgutEr2fEQA7"}, {"name": "nukoStylish", "data": "data:image/gif;base64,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"}, {"name": "nukoSurprised", "data": "data:image/gif;base64,R0lGODlhFAAUAKIHAPgVBP+GhpmZmWZmZszMzDMzM////////yH/C05FVFNDQVBFMi4wAwEAAAAh+QQJMgAHACwAAAAAFAAUAAADaXi63L7iqfiEGdUUZ28mG9OBzRgqg6GCRdum6wmrdH0Z5DHbfEruPN5PVYABizEdrnUjaIgFJ6mAc96o1JU0lI2BrLScokUom8+sh4tcdhEwjlT3TIU35DUztjKIolkncYBFYhJ9Mi0NCQAh+QQJCgAHACwAAAAAFAAUAAADa3h6sq7tQTMkM0UKQ+0mmbMZ4DOWy8CRReuqKnqoa20PKG3va0kXNB0HyPGRCJwYpoc0EpCUZYHJOkxroOwOdS0+nzaZtfAtl1sSl+upDj2uXVDR7VD31JY6lp1fkM1iFjhqg30KA2iHiQsJACH5BAkKAAcALAAAAAAUABQAAANoeLrczuKp+IQZ1RRnbyYbZBhg05XLMJJF66ojesBrvaoobe/4pu+7EqwA+xFjPhJhhNOsCMtSQcl0TmPRkGvaCmyvssP12xq5GmAXNP2Ygp5vjcRVW4ckYqh+jZ+BtgNhDgMtDIR3BwkAIfkECQoABwAsAAAAABQAFAAAA3d4utwOELi5IhD0YGbNmIJRcJEHGsSodGkToqoyGHRa3PdcxxDt/7RZ6zDoAY/Cke52FBV8rdlT5PFNp1GqSOikFQiww9NWfZq/4OHUWwgwf0PFjZAK2NH0WwN3s7ttXzFyO36BVnt8hYCCDQOLBY6MjXoLA5QKCQAh+QQFCgAHACwAAAAAFAAUAAADcXi63M7iqfiEGdUUZ28mG2QYYNOVyzCSReuqI3rAa72qKG3v+Aa3O01hVVINNZfV8VhEanDCUYHAOgxBQyOyRaCijtJCAFiTWaeggBrdbTVcLfUYOw0tmOI1SPmGu9ouEgpsXW2CM3QtA2YOA24pjwoJACH5BAkKAAcALAEAAQALABAAAAMaCArXfou9FiddFuLMnepfJ45kaY5FSmREeyQAIfkEBQoABwAsAAAAABQAFAAAA0l4utzO4sklzJivWuw0KdwyGORXnOA0kiyrtrDxGmf8FiS+ytKI0yMCbYIzWWhDYusUOHFOhE9gmiKiCtPms4SlPq8oQmhMLpMTACH5BAkKAAcALAEAAQALABAAAAMaCArXfou9FiddFuLMnepfJ45kaY5FSmREeyQAIfkEBQoABwAsAAAAABQAFAAAA0l4utzO4sklzJivWuw0KdwyGORXnOA0kiyrtrDxGmf8FiS+ytKI0yMCbYIzWWhDYusUOHFOhE9gmiKiCtPms4SlPq8oQmhMLpMTACH5BAkKAAcALAEAAQALABAAAAMaCArXfou9FiddFuLMnepfJ45kaY5FSmREeyQAIfkEBQoABwAsAAAAABQAFAAAA0l4utzO4sklzJivWuw0KdwyGORXnOA0kiyrtrDxGmf8FiS+ytKI0yMCbYIzWWhDYusUOHFOhE9gmiKiCtPms4SlPq8oQmhMLpMTACH5BAUKAAcALAgADwAEAAIAAAMEWErMCQAh+QQFZAAHACwIAA8ABAACAAADBBhaXJcAOw=="}, {"name": "nukoTearsDrowning", "data": "data:image/gif;base64,R0lGODlhFAAUAPIAAAQCBGSa/MzOzGRmZDQyNJyanPz+/Gb/MyH5BAkyAAcAIf8LTkVUU0NBUEUyLjADAQAAACwAAAAAFAAUAAADcXi63L7lqfiKGdUQZ28WG9OBzRgqg6GCRNum65kSam1fBnnMd4+TMABABasJYztD4JgSaFQAQiC3SQWmOBpNdaUeaF0qyMmd6ra+m07RErjfcNbDRXPTW/Nn7a3No1cgGnMtOXEuEl8qdIKIX3hsjwsJACH5BAkyAAgALAAAAAAUABQAgwQCBDSa/JyanGRmZMzOzDQyNGSa/Pz+/Gb/MwAAAAAAAAAAAAAAAAAAAAAAAAAAAASGEMlJq53iynzFGd1RWN4XEiNVotWaSsMho0Vdx/MbF3LvfwcWIgb4GYEsXAGH6y1zw4MBwIsRRDKqITiKGbZAHk/25SJ4ZS7qSt4KC4bAsRcICCVxgn7Pr78kfjZBNDUBfwhxYj57BYYViVg/KI4UiTVHNhMBiJsGaDZwjQaAdaWGhYGNphEAIfkECTIACAAsAAAAABQAFACDBAIENJr8nJqcZGZkzM7MNDI0ZJr8/P78Zv8zAAAAAAAAAAAAAAAAAAAAAAAAAAAABIkQyUmrneLKfMUZ3VFY3hcSI1Wi1ZpKwyGjRV3H8xsXcu9/BxYiBvgZgSxcAYfrLXPDgwHAixFEMqohOIoZtkAeT/blInhlLupK3goLhsCxFwgIJXGCfs+vvyR+NkE0NQF/CHFiPnsFhhMGiIYiYFsGKIaQX1+GNZqeNpp1opgGNnCNo6mcqKupEQAh+QQJMgAIACwAAAAAFAAUAIMEAgQ0mvycmpxkZmTMzsw0MjRkmvz8/vxm/zMAAAAAAAAAAAAAAAAAAAAAAAAAAAAEfhDJSaud4sp8xRndUVjeFxIjVaLVmkrDIaNFXcfzGxdy738HFmL3KwJZuAIO11PmhgcDgBcjiGRTQ3AUM2iBPJ7Mu0UUAuRtoGANRLWowNrgrssPd/lav+f79Wd+NjWAg4F6dGeHfIp+iX2CkHKJhH82jpNnBoObaH+Fh5d8EQAh+QQJMgAIACwAAAAAFAAUAIMEAgQ0mvycmpxkZmTMzsw0MjRkmvz8/vxm/zMAAAAAAAAAAAAAAAAAAAAAAAAAAAAEdxDJSatFAQmb9dXHIHWScBQjBoaXSaBjIARHUHTZfBB4MARAW2E4/AVvwB8yyPQBkT9js2m8VY3Sp9QaMAC4T+DXEP4ZyM7b8hy+sdvMN7KAnk6XAYD9Pv0Sj0RfTWRqdoVxNol8eF1CjE9Dg0AGbkR0bnuOgIwRACH5BA0yAAUALAAAAAAUABQAggQCBDQyNGRmZDSa/GSa/KusrQAAAAAAAANUOLrcvuGp+CJt1tHLNoafAnRdYJ7kNHCaur4S+G6CC9VqRACZyxO5AQE4gwmJmSGIo4QFiDGZKCpd8FCTE68B7H1YXSMJvDJVzAwiQXd66mLYMisBADs="}, {"name": "nukoWipingTears", "data": "data:image/gif;base64,R0lGODlhFAAUAKIAAP///8zMzJmZmQCZ/2ZmZjMzMwAAAP///yH/C05FVFNDQVBFMi4wAwEAAAAh+QQJFAAHACwAAAEAFAATAAADbXiqss5vCUDimSVOamfIzvY9IqgQQPoVLIuqJvqmNI2Oh1zvNjC+rNQsFfRlXoMBxQcopJKw3FOJcjoBUOPhSvt4eTgub4dTsAKBMbrsaJ3RbpOjSv5wIvQavGnJFdaALH0nHwSGBGwWBHJbcgkAIfkECRQABwAsAAACABQAEgAAA2V4qrLObwlA4pklTmpnyM72PSKoEED6FSyLqib6pjSNjodc7zYwvqzULBX0ZV6DAcUHKKSSsNwO5XTuRlbaZ8vDZXlX04EVCIDLuEeLXF6LF9Trp2nJFdB4Vv30IfgJaXUEb3oLCQAh+QQJFAAHACwAAAEAFAATAAADaniqss5vCUDimSVOamfIzvY9IqgQQPoVLIuqJvqmNI2Oh1zvNjC+rNQsFfRlXoMBxQcopJKw3A7ldO5GVtpny8NleVfTgRUIgMu4R4tcXosX1OuHE4nX2k1LroDus/QnHwSDBGl6BG9/CwkAIfkEBRQABwAsAAACABQAEgAAA2V4qrLObwlA4pklTmpnyM72PSKoEED6FSyLqib6pjSNjodc7zYwvqzULBX0ZV6DAcUHKKSSsNwO5XTuRlbaZ8vDZXlX04EVCIDLuEeLXF6LF9Trp2nJFdB4Vv30IfgJaXUEb3oLCQAh+QQFFAAHACwDAAsADQAHAAADGHhz3M4mvjZMs/MYIPMpB4dlBRB6TDFOCQAh+QQJFAAHACwAAAIAFAASAAADIHi63P4wykmrvTjrXY0ClwEeoiV6wVWAXqGOWWEQXE0lACH5BAUUAAcALAAAAgAUABIAAANteKqyzm8JQOKZJU5qZ8jO9j0iqBBA+hUsi6om+qY0jY6HXO82ML6s1CwV9GVegwHFByikkrDcU9is7kZOgGH76dKURkXBQCPzogvy9hxom8SpLau9akWyPHfTMi7Q/ywWCwQfBIaEbxYEiYELCQAh+QQJFAAHACwAAAIAFAASAAADIHi63P4wykmrvTjrXY0ClwEeoiV6wVWAXqGOWWEQXE0lACH5BAkUAAcALAAAAgAUABIAAANoeKqyzm8JQOKZJU5qZ8jO9j0iqBBA+hUsi6om+qY0jY6HXO82ML6s1CwV9GVegwHFByikkrDcDuV07kZW2mfLw2V5V9NhUAgEwGbco8VKswcPOPX6aVpy5bRbHCF8CIB+GXB3BHwsDgkAOw=="}, {"name": "nukoWow", "data": "data:image/gif;base64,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"}];
+ window.cmEmojiAssets = emojiAssets;
  const picker = document.getElementById('emoji-picker');
  const toggle = document.getElementById('emoji-toggle');
  const draft = document.getElementById('chat-draft');
@@ -401,32 +434,21 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    picker.hidden = !picker.hidden;
    toggle.textContent = picker.hidden ? 'añadir emoji' : 'cerrar emojis';
  });
- function sendMessage() {
+ async function sendMessage() {
    const text = draft.value.trim();
    if (!text && !chosen.length) return;
-   const msg = document.createElement('div');
-   msg.className = 'chatmsg';
-   const author = document.createElement('b'); author.textContent = 'visitante';
-   msg.appendChild(author); msg.appendChild(document.createElement('br'));
-   if (text) msg.appendChild(document.createTextNode(text));
-   if (chosen.length) {
-     const row = document.createElement('div');
-     row.className = 'reactions';
-     chosen.forEach(item => {
-       const img = document.createElement('img');
-       img.src = item.data; img.alt = item.name;
-       img.className = 'inline-chat-emoji';
-       row.appendChild(img);
-     });
-     msg.appendChild(row);
-   }
-   const chatBody = picker.closest('.body');
-   const tiny = chatBody.querySelector('.tiny');
-   chatBody.insertBefore(msg, tiny);
+   if (!window.cmSubmitComment) return;
+   send.disabled = true;
+   const status = document.getElementById('chat-status');
+   if (status) { status.hidden = false; status.textContent = 'enviando…'; }
+   const ok = await window.cmSubmitComment(text, chosen.map(item => item.name));
+   send.disabled = false;
+   if (!ok) { if (status) status.textContent = 'no se pudo enviar. intenta de nuevo más tarde.'; return; }
    draft.value = ''; chosen = [];
    const old = document.getElementById('chat-selected-emojis');
    if (old) old.remove();
    picker.hidden = true; toggle.textContent = 'añadir emoji';
+   if (status) { status.textContent = 'mensaje enviado ♡'; setTimeout(() => { status.hidden = true; }, 2500); }
  }
  send.addEventListener('click', sendMessage);
  draft.addEventListener('keydown', e => {
@@ -463,12 +485,6 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    if(!pinned.length){const p=document.createElement('div');p.className='post';p.dataset.pinnedRender='1';p.textContent='Todavía no hay publicaciones fijadas.';page.append(p);return;}
    pinned.forEach(post=>{const card=document.createElement('article');card.className='post';card.dataset.pinnedRender='1';const title=document.createElement('b');title.textContent=post.title;const tag=document.createElement('span');tag.className='post-pin';tag.textContent='♥ fijado';card.append(tag,title);if(post.body){const p=document.createElement('p');p.textContent=post.body;card.append(p)}if(post.media){const m=document.createElement('a');m.href=post.media;m.target='_blank';m.rel='noopener';m.textContent='ver archivo adjunto';card.append(m)}page.append(card)});
  }
- const postForm=$('admin-post-form');
- if(postForm){
-   postForm.addEventListener('submit',()=>{
-     setTimeout(()=>{const arr=read('cosasDeMoniPostsV1',[]);if(arr.length){arr[arr.length-1].pinned=!!$('admin-post-pin')?.checked;save('cosasDeMoniPostsV1',arr);window.cmPosts=arr;paintPinned();}},0);
-   });
- }
  // Existing saved posts can be pinned/unpinned from the post manager list.
  const originalRender=window.renderAdminLists;
  function decoratePostList(){
@@ -477,7 +493,7 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    [...list.children].forEach((row,i)=>{
      const post=arr[i];if(!post||row.querySelector('.pin-toggle'))return;
      const pin=document.createElement('button');pin.type='button';pin.className='admin-mini pin-toggle';pin.textContent=post.pinned?'Quitar de Recuerditos':'Fijar';
-     pin.addEventListener('click',()=>{post.pinned=!post.pinned;save('cosasDeMoniPostsV1',arr);window.cmPosts=arr;pin.textContent=post.pinned?'Quitar de Recuerditos':'Fijar';paintPinned()});
+     pin.addEventListener('click',()=>{post.pinned=!post.pinned;save('cosasDeMoniPostsV1',arr);window.cmPosts=arr;pin.textContent=post.pinned?'Quitar de Recuerditos':'Fijar';paintPinned();window.cmRenderCalendar?.()});
      row.append(pin);
    });
  }
@@ -492,7 +508,7 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    if(cards[1])cards[1].querySelector('p').textContent=home.status;
  }
  $('home-description').value=home.description;$('home-status').value=home.status;$('home-banner').value=home.banner;
- $('home-edit-form').addEventListener('submit',e=>{e.preventDefault();home={description:$('home-description').value.trim(),status:$('home-status').value.trim(),banner:$('home-banner').value.trim()};save(keys.home,home);paintHome()});
+ $('home-edit-form').addEventListener('submit',async e=>{e.preventDefault();if(!window.cmIsAdmin?.())return;let banner=$('home-banner').value.trim();const file=$('home-banner-file')?.files?.[0];if(file){const uploadStatus=$('home-banner-upload-status');if(!/^image\/(gif|png|jpeg|webp)$/.test(file.type)||file.size>15*1024*1024){if(uploadStatus)uploadStatus.textContent='Usa GIF, PNG, JPG o WebP de hasta 15 MB.';return;}try{if(uploadStatus)uploadStatus.textContent='Subiendo banner…';banner=await window.cmUploadMedia(file,'banner');if(!banner)return;if(uploadStatus)uploadStatus.textContent='Banner subido correctamente.';}catch(error){console.error(error);if(uploadStatus)uploadStatus.textContent='No se pudo subir el banner.';return;}}home={description:$('home-description').value.trim(),status:$('home-status').value.trim(),banner};save(keys.home,home);paintHome()});
  // Editable note.
  const noteBody=document.querySelector('.layout > .side:last-child > .window:first-child .body');
  const noteText=noteBody?.querySelector('p');
@@ -524,111 +540,280 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
  function renderComments(){
    const host=$('comment-admin-list');host.replaceChildren();
    const chat=document.querySelectorAll('.chatmsg');
-   comments.forEach((c,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=c.name+': '+c.text;const del=document.createElement('button');del.className='admin-delete';del.textContent='Borrar';del.onclick=()=>{comments.splice(i,1);save(keys.comments,comments);renderComments();paintComments()};row.append(label,del);host.append(row)});
+   comments.forEach((c,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=c.name+': '+c.text;const del=document.createElement('button');del.className='admin-delete';del.textContent='Borrar';del.onclick=async()=>{if(!window.cmDeleteComment)return;const ok=await window.cmDeleteComment(c.id);if(ok){comments=comments.filter(x=>x.id!==c.id);renderComments();paintComments()}};row.append(label,del);host.append(row)});
  }
  function paintComments(){
    const host=document.querySelector('.layout > .side:last-child > .window:nth-child(2) .body');if(!host)return;
    host.querySelectorAll('.chatmsg').forEach(n=>n.remove());
-   const intro=host.querySelector('p.tiny');comments.forEach(c=>{const box=document.createElement('div');box.className='chatmsg';const b=document.createElement('b');b.textContent=c.name;const text=document.createElement('div');text.textContent=c.text;box.append(b,text);host.insertBefore(box,intro)});
+   const intro=host.querySelector('p.tiny');comments.forEach(c=>{const box=document.createElement('div');box.className='chatmsg';const b=document.createElement('b');b.textContent=c.name;const text=document.createElement('div');text.textContent=c.text||'';box.append(b,text);if(Array.isArray(c.emojis)&&c.emojis.length){const row=document.createElement('div');row.className='reactions';c.emojis.forEach(name=>{const item=(window.cmEmojiAssets||[]).find(x=>x.name===name);if(item){const img=document.createElement('img');img.src=item.data;img.alt=name;img.className='inline-chat-emoji';row.append(img)}});box.append(row)}host.insertBefore(box,intro)});
  }
  // For this prototype, the two demo chat messages are editable/deletable in the admin list.
- renderTastes();paintTastes();renderWishes();paintWishes();renderComments();paintComments();paintHome();paintPinned();
+ 
+ // Calendar is derived from publication dates, so it always stays in sync with saved posts.
+ let calendarMonth=new Date();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+ let selectedCalendarDate=new Date().toISOString().slice(0,10);
+ function renderCalendar(){
+   const grid=$('cal-admin-grid'),title=$('cal-admin-title'),list=$('cal-selected-posts'),selectedTitle=$('cal-selected-title');if(!grid||!title||!list)return;
+   const posts=window.cmPosts||read('cosasDeMoniPostsV1',[]);const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+   title.textContent=new Intl.DateTimeFormat('es-EC',{month:'long',year:'numeric'}).format(calendarMonth);
+   grid.replaceChildren();
+   const weekdays=['D','L','M','M','J','V','S'];weekdays.forEach(day=>{const el=document.createElement('span');el.className='tiny';el.textContent=day;el.setAttribute('aria-hidden','true');grid.append(el)});
+   const firstDay=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
+   for(let n=0;n<firstDay;n++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');grid.append(blank)}
+   for(let day=1;day<=days;day++){
+     const iso=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+     const daily=posts.filter(post=>(post.dateISO||'')===iso);const cell=document.createElement('span');cell.textContent=String(day)+(daily.some(post=>post.pinned)?' ★':'');
+     if(daily.length)cell.classList.add(daily.some(post=>post.pinned)?'has-pinned':'has-post');
+     if(iso===selectedCalendarDate)cell.classList.add('is-today');
+     cell.tabIndex=0;cell.setAttribute('role','button');cell.setAttribute('aria-label',iso+(daily.length?' · '+daily.length+' publicaciones':''));
+     const choose=()=>{selectedCalendarDate=iso;renderCalendar()};cell.addEventListener('click',choose);cell.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});grid.append(cell);
+   }
+   selectedTitle.textContent='Publicaciones del '+new Date(selectedCalendarDate+'T12:00:00').toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'});
+   list.replaceChildren();const daily=posts.filter(post=>(post.dateISO||'')===selectedCalendarDate);
+   if(!daily.length){const empty=document.createElement('p');empty.className='tiny';empty.textContent='No hay publicaciones para este día.';list.append(empty)}
+   daily.forEach(post=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=(post.pinned?'★ ':'')+post.title+' · '+post.section;row.append(label);list.append(row)});
+ }
+ $('cal-prev')?.addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()});
+ $('cal-next')?.addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar()});
+ document.querySelectorAll('[data-admin-tab]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.adminTab==='calendar-admin')renderCalendar()}));
+ jump?.addEventListener('change',()=>{if(jump.value==='calendar-admin')renderCalendar()});
+ window.cmRenderCalendar=renderCalendar;
+ window.addEventListener('cm-posts-updated',()=>{const arr=read('cosasDeMoniPostsV1',[]);window.cmPosts=arr;paintPinned();renderCalendar()});
+
+ renderTastes();paintTastes();renderWishes();paintWishes();renderComments();paintComments();paintHome();paintPinned();renderCalendar();
+ window.cmUpdateComments=rows=>{comments=Array.isArray(rows)?rows:[];renderComments();paintComments()};
 })();
 </script>
 
-<script>
-(()=>{
- const $=id=>document.getElementById(id), KEY='cosasDeMoniSiteBackgroundV2', LEGACY='cosasDeMoniSiteBackgroundV1', DB='cosasDeMoniMedia', STORE='background';
- const status=$('site-background-status');
- const openDB=()=>new Promise((resolve,reject)=>{
-   const request=indexedDB.open(DB,1);
-   request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(STORE))request.result.createObjectStore(STORE);};
-   request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
- });
- const idb=(mode,action,value)=>openDB().then(db=>new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,mode),store=tx.objectStore(STORE),req=action==='get'?store.get('current'):action==='put'?store.put(value,'current'):store.delete('current');
-   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close();tx.onerror=()=>reject(tx.error);
- }));
- const readURL=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}};
+<script>(()=>{
+ const $=id=>document.getElementById(id),KEY='cosasDeMoniSiteBackgroundV2',LEGACY='cosasDeMoniSiteBackgroundV1';
+ const status=$('site-background-status');let current=null;
  function applyBackground(value){
    const body=document.body,desktop=document.querySelector('.desktop');
-   if(!value?.src){body.classList.remove('site-background-active');desktop?.classList.remove('site-background-active');body.style.backgroundImage='';if(desktop)desktop.style.backgroundImage='';return;}
+   if(!value?.src||value.kind==='none'){body.classList.remove('site-background-active');desktop?.classList.remove('site-background-active');body.style.backgroundImage='';if(desktop)desktop.style.backgroundImage='';return;}
    const safe=value.src.replace(/["\\\n\r]/g,'');
    const overlay=body.dataset.theme==='dark'?'linear-gradient(#17131d55,#17131d55)':'linear-gradient(#f1e8f622,#f1e8f622)';
    body.classList.add('site-background-active');desktop?.classList.add('site-background-active');
-   body.style.backgroundImage=`${overlay},url("${safe}")`;
-   if(desktop)desktop.style.backgroundImage='none';
+   body.style.backgroundImage=`${overlay},url("${safe}")`;if(desktop)desktop.style.backgroundImage='none';
  }
- let current=null;
  async function load(){
    try{
-     current=await idb('readonly','get');
-     if(!current){const legacy=JSON.parse(localStorage.getItem(LEGACY)||'null');if(legacy?.src){current=legacy;if(legacy.kind==='upload'&&legacy.src.startsWith('data:')){await idb('readwrite','put',legacy);localStorage.removeItem(LEGACY);}else{localStorage.setItem(KEY,JSON.stringify(legacy));}}}
-     if(!current)current=readURL();
+     const client=window.cmSupabase;
+     if(client){const {data,error}=await client.from('blog_content').select('content_value').eq('content_key','background').maybeSingle();if(!error&&data?.content_value){current=data.content_value;localStorage.setItem(KEY,JSON.stringify(current));}}
+     if(!current){try{current=JSON.parse(localStorage.getItem(KEY)||'null')}catch{current=null}}
+     if(!current){try{current=JSON.parse(localStorage.getItem(LEGACY)||'null')}catch{current=null}}
+     if(!current){try{const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('cosasDeMoniMedia',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});if(db.objectStoreNames.contains('background'))current=await new Promise((resolve,reject)=>{const tx=db.transaction('background','readonly'),req=tx.objectStore('background').get('current');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});db.close();}catch(error){console.warn('No se pudo leer el fondo antiguo:',error)}}
      applyBackground(current);
      if(current?.kind==='url'&&$('site-background-url'))$('site-background-url').value=current.src;
-     if(status)status.textContent=current?'Fondo guardado y activo en este navegador.':'El fondo se guarda en este navegador.';
-   }catch(error){console.error('No se pudo cargar el fondo:',error);if(status)status.textContent='No se pudo recuperar el fondo guardado. Puedes volver a seleccionarlo.';}
+     if(status)status.textContent=current?.src?'Fondo guardado y activo.':'El fondo se guarda en tu blog.';if(window.cmIsAdmin?.()&&current?.src?.startsWith('data:'))window.dispatchEvent(new Event('cm-admin-ready'));
+   }catch(error){console.error('No se pudo cargar el fondo:',error);if(status)status.textContent='No se pudo recuperar el fondo guardado.';}
  }
  load();
+ window.addEventListener('cm-admin-ready',async()=>{if(!current?.src||!window.cmUploadMedia)return;try{if(current.src.startsWith('data:')){const response=await fetch(current.src),blob=await response.blob(),file=new File([blob],'fondo-antiguo.'+((blob.type.split('/')[1]||'png').replace('jpeg','jpg')),{type:blob.type||'image/png'});const src=await window.cmUploadMedia(file,'background');current={kind:'url',src};}localStorage.setItem(KEY,JSON.stringify(current));applyBackground(current);if(status)status.textContent='El fondo anterior ya está guardado en Supabase.';}catch(error){console.warn('No se pudo migrar el fondo anterior:',error);}});
  new MutationObserver(()=>applyBackground(current)).observe(document.body,{attributes:true,attributeFilter:['data-theme']});
  $('site-background-form')?.addEventListener('submit',async e=>{
    e.preventDefault();
+   if(!window.cmIsAdmin?.()){if(status)status.textContent='Inicia sesión como administradora para cambiar el fondo.';return;}
    const file=$('site-background-file')?.files?.[0],url=$('site-background-url')?.value.trim();
    try{
+     let value;
      if(file){
        if(!/^image\/(gif|png|jpeg|webp)$/.test(file.type)){status.textContent='Ese formato no es compatible. Prueba GIF, PNG, JPG o WebP.';return;}
        if(file.size>15*1024*1024){status.textContent='El archivo pesa más de 15 MB. Elige una imagen o GIF más ligero.';return;}
-       const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file);});
-       const value={kind:'upload',src};await idb('readwrite','put',value);localStorage.removeItem(KEY);localStorage.removeItem(LEGACY);current=value;applyBackground(value);
-       status.textContent='¡Fondo aplicado! La imagen queda guardada en este navegador.';return;
+       status.textContent='Subiendo fondo…';const src=await window.cmUploadMedia(file,'background');if(!src)return;value={kind:'url',src};
+     }else{
+       if(!url){status.textContent='Pega un enlace directo o selecciona un archivo.';return;}
+       let parsed;try{parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch{status.textContent='El enlace no parece válido. Usa una dirección http o https.';return;}
+       value={kind:'url',src:parsed.href};
      }
-     if(!url){status.textContent='Pega un enlace directo o selecciona un archivo.';return;}
-     let parsed;try{parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch{status.textContent='El enlace no parece válido. Usa una dirección http o https.';return;}
-     const value={kind:'url',src:parsed.href};localStorage.setItem(KEY,JSON.stringify(value));await idb('readwrite','delete');current=value;applyBackground(value);
-     status.textContent='¡Fondo aplicado! Si es un GIF, se verá animado.';
-   }catch(error){console.error('Error al guardar el fondo:',error);status.textContent='No se pudo guardar el fondo. Prueba con una imagen más pequeña o con un enlace directo.';}
+     current=value;localStorage.setItem(KEY,JSON.stringify(value));applyBackground(value);status.textContent='¡Fondo aplicado y guardado en tu blog!';
+   }catch(error){console.error('Error al guardar el fondo:',error);status.textContent='No se pudo guardar el fondo. Inténtalo de nuevo.';}
  });
- $('site-background-clear')?.addEventListener('click',async()=>{
-   try{localStorage.removeItem(KEY);localStorage.removeItem(LEGACY);await idb('readwrite','delete');current=null;applyBackground(null);$('site-background-url').value='';$('site-background-file').value='';status.textContent='Fondo quitado. Se restauró el fondo original.';}
-   catch(error){status.textContent='No se pudo quitar el fondo guardado.';}
+ $('site-background-clear')?.addEventListener('click',()=>{
+   if(!window.cmIsAdmin?.()){if(status)status.textContent='Inicia sesión como administradora para cambiar el fondo.';return;}
+   current={kind:'none',src:''};localStorage.setItem(KEY,JSON.stringify(current));applyBackground(null);$('site-background-url').value='';$('site-background-file').value='';status.textContent='Fondo quitado. Se restauró el fondo original.';
  });
-})();
-</script>
+})();</script>
+
+<script>/* El sistema anterior de fondo local fue sustituido por Supabase Storage. */</script>
 
 <script>
 (()=>{
- const $=id=>document.getElementById(id), KEY='cosasDeMoniSiteBackgroundV1';
- const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}};
- const save=v=>localStorage.setItem(KEY,JSON.stringify(v));
- const status=$('site-background-status');
- function applyBackground(value){
-   const body=document.body, desktop=document.querySelector('.desktop');
-   if(!value||!value.src){body.classList.remove('site-background-active');desktop?.classList.remove('site-background-active');body.style.backgroundImage='';if(desktop)desktop.style.backgroundImage='';return;}
-   const safe=value.src.replace(/["\\\n\r]/g,'');
-   body.classList.add('site-background-active');desktop?.classList.add('site-background-active');
-   body.style.backgroundImage=`linear-gradient(#211a2918,#211a2918),url("${safe}")`;
-   if(desktop)desktop.style.backgroundImage=`linear-gradient(#f8f1fb22,#f8f1fb22),url("${safe}")`;
- }
- const current=read();applyBackground(current);
- if(current?.src && $('site-background-url'))$('site-background-url').value=current.kind==='url'?current.src:'';
- $('site-background-form')?.addEventListener('submit',e=>{
-   e.preventDefault();
-   const file=$('site-background-file')?.files?.[0],url=$('site-background-url')?.value.trim();
-   if(file){
-     if(!/^image\/(gif|png|jpeg|webp)$/.test(file.type)){status.textContent='Ese formato no es compatible. Prueba GIF, PNG, JPG o WebP.';return;}
-     if(file.size>4*1024*1024){status.textContent='El archivo pesa más de 4 MB. Usa un GIF más ligero o pega un enlace directo.';return;}
-     const reader=new FileReader();
-     reader.onload=()=>{const value={kind:'upload',src:String(reader.result)};try{save(value);applyBackground(value);status.textContent='¡Fondo aplicado! Se conservará en este navegador.';}catch{status.textContent='No se pudo guardar: el archivo es demasiado grande para el almacenamiento del navegador.';}};
-     reader.onerror=()=>status.textContent='No se pudo leer el archivo.';
-     reader.readAsDataURL(file);
-     return;
-   }
-   if(!url){status.textContent='Pega un enlace directo o selecciona un archivo.';return;}
-   try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch{status.textContent='El enlace no parece válido. Usa una dirección http o https.';return;}
-   const value={kind:'url',src:url};save(value);applyBackground(value);status.textContent='¡Fondo aplicado! Si es un GIF, se verá animado.';
+'use strict';
+const client=window.cmSupabase;
+const ADMIN_ID='acb34ef2-92f1-42b3-895a-dc545f241d01';
+const contentKeys={
+ 'cosasDeMoniPostsV1':'posts',
+ 'cosasDeMoniTracksV1':'music',
+ 'cmHomeV1':'home',
+ 'cmNoteV1':'note',
+ 'cmTastesV1':'tastes',
+ 'cmWishesV1':'wishes',
+ 'cosasDeMoniSiteBackgroundV2':'background'
+};
+const originalSet=Storage.prototype.setItem,originalRemove=Storage.prototype.removeItem;
+let isAdmin=false,hydrating=false,writeQueue=Promise.resolve(),lastSession=null;
+window.cmIsAdmin=()=>isAdmin;
+function parseValue(value){try{return JSON.parse(value)}catch{return value}}
+function setLocal(key,value){hydrating=true;try{originalSet.call(localStorage,key,JSON.stringify(value))}finally{hydrating=false}}
+function status(message){const el=document.getElementById('cm-auth-status');if(el)el.textContent=message}
+function makeAuthUI(){
+ const panel=document.getElementById('admin-panel'),windowEl=panel?.querySelector('.admin-window'),body=windowEl?.querySelector('.admin-body');
+ if(!windowEl||!body||document.getElementById('cm-admin-login'))return;
+ body.hidden=true;
+ const box=document.createElement('section');box.id='cm-admin-login';box.className='cm-auth-box';
+ box.innerHTML='<h3>Acceso de administradora</h3><p class="tiny">Inicia sesión con el correo y la contraseña de tu cuenta autorizada.</p><form id="cm-admin-login-form"><label>Correo electrónico<input id="cm-admin-email" type="email" autocomplete="username" required></label><label>Contraseña<input id="cm-admin-password" type="password" autocomplete="current-password" required></label><div class="cm-auth-actions"><button type="submit">Iniciar sesión</button></div><p id="cm-auth-status" class="cm-auth-status" role="status"></p></form>';
+ windowEl.insertBefore(box,body);
+ const title=windowEl.querySelector(':scope > .title');
+ const logout=document.createElement('button');logout.type='button';logout.id='cm-admin-logout';logout.className='cm-admin-logout';logout.textContent='Cerrar sesión';logout.hidden=true;title.insertBefore(logout,title.querySelector('#admin-close'));
+ logout.addEventListener('click',async()=>{await client.auth.signOut();isAdmin=false;body.hidden=true;box.hidden=false;logout.hidden=true;status('Sesión cerrada.');});
+ document.getElementById('cm-admin-login-form').addEventListener('submit',async e=>{
+   e.preventDefault();if(!client){status('No se pudo cargar Supabase. Recarga la página.');return;}
+   const email=document.getElementById('cm-admin-email').value.trim(),password=document.getElementById('cm-admin-password').value;
+   const button=e.currentTarget.querySelector('button[type="submit"]');button.disabled=true;status('Verificando acceso…');
+   try{
+     const {data,error}=await client.auth.signInWithPassword({email,password});
+     if(error)throw error;
+     const allowed=await checkAdmin(data.session);
+     if(!allowed){await client.auth.signOut();throw new Error('Esta cuenta no está autorizada para administrar este blog.');}
+     await migrateLocalContent();await refreshComments();window.dispatchEvent(new Event('cm-admin-ready'));
+     box.hidden=true;body.hidden=false;logout.hidden=false;document.getElementById('admin-open')?.focus();
+     if(window.renderAdminLists)window.renderAdminLists();
+   }catch(err){status(err.message||'No se pudo iniciar sesión. Revisa tus datos.');}
+   finally{button.disabled=false;}
  });
- $('site-background-clear')?.addEventListener('click',()=>{localStorage.removeItem(KEY);applyBackground(null);$('site-background-url').value='';$('site-background-file').value='';status.textContent='Fondo quitado. Se restauró el fondo original.';});
+}
+async function checkAdmin(session){
+ if(!session?.user){isAdmin=false;return false;}
+ try{
+   const {data,error}=await client.from('blog_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+   if(error)throw error;
+   isAdmin=session.user.id===ADMIN_ID&&!!data&&data.user_id===session.user.id;
+   return isAdmin;
+ }catch(error){console.error('No se pudo verificar blog_admins:',error);isAdmin=false;return false;}
+}
+async function hydrateContent(){
+ if(!client)return;
+ const {data,error}=await client.from('blog_content').select('content_key,content_value');
+ if(error){console.error('No se pudo cargar blog_content:',error);return;}
+ let changed=false;
+ for(const row of data||[]){
+   const localKey=Object.keys(contentKeys).find(k=>contentKeys[k]===row.content_key);if(!localKey)continue;
+   const next=JSON.stringify(row.content_value);if(localStorage.getItem(localKey)!==next){setLocal(localKey,row.content_value);changed=true;}
+ }
+ if(changed&&!sessionStorage.getItem('cmSupabaseHydratedOnce')){sessionStorage.setItem('cmSupabaseHydratedOnce','1');location.reload();}
+}
+async function upsertContent(key,value){
+ if(!isAdmin||!client)return false;
+ const content_key=contentKeys[key];if(!content_key)return false;
+ const {error}=await client.from('blog_content').upsert({content_key,content_value:value,updated_at:new Date().toISOString()},{onConflict:'content_key'});
+ if(error){console.error('No se pudo guardar '+content_key+':',error);return false;}return true;
+}
+Storage.prototype.setItem=function(key,value){
+ if(this===localStorage&&!hydrating&&contentKeys[key]){
+   if(!isAdmin){console.warn('Cambio bloqueado: se requiere sesión de administradora.');return;}
+   const parsed=parseValue(String(value));
+   const result=originalSet.call(this,key,String(value));
+   writeQueue=writeQueue.then(()=>upsertContent(key,parsed));
+   return result;
+ }
+ return originalSet.call(this,key,value);
+};
+Storage.prototype.removeItem=function(key){
+ if(this===localStorage&&!hydrating&&contentKeys[key]){
+   if(!isAdmin){console.warn('Cambio bloqueado: se requiere sesión de administradora.');return;}
+   const result=originalRemove.call(this,key);writeQueue=writeQueue.then(()=>upsertContent(key,null));return result;
+ }
+ return originalRemove.call(this,key);
+};
+async function migrateLocalContent(){
+ if(!isAdmin)return;
+ const {data,error}=await client.from('blog_content').select('content_key');if(error)throw error;
+ const existing=new Set((data||[]).map(x=>x.content_key));
+ for(const [localKey,remoteKey] of Object.entries(contentKeys)){
+   if(existing.has(remoteKey))continue;
+   const raw=localStorage.getItem(localKey);let value;
+   if(raw!==null)value=parseValue(raw);
+   else if(remoteKey==='background')continue;
+   else value=remoteKey==='posts'||remoteKey==='music'||remoteKey==='tastes'||remoteKey==='wishes'||remoteKey==='calendar'?[]:remoteKey==='note'?'Un mensajito que siempre estará aquí.':remoteKey==='home'?{description:'Este es mi espacio personal. Aquí voy guardando mis cositas, dibujos y pensamientos.',status:'escribiendo algo...',banner:''}:remoteKey==='background'?{kind:'none',src:''}:null;
+   const {error:saveError}=await client.from('blog_content').upsert({content_key:remoteKey,content_value:value},{onConflict:'content_key'});if(saveError)throw saveError;
+ }
+ const {data:marker}=await client.from('blog_content').select('content_key').eq('content_key','comments_migrated').maybeSingle();
+ if(!marker){
+   let old=[];try{old=JSON.parse(localStorage.getItem('cmCommentsV1')||JSON.stringify([{id:'c1',name:'visitante',text:'holiii, qué lindo blog'},{id:'c2',name:'moni',text:'gracias por pasar'}]))}catch{}
+   if(Array.isArray(old)&&old.length){const {data:existingComments,error:readCommentsError}=await client.from('blog_comments').select('id').limit(1);if(readCommentsError)throw readCommentsError;if(!existingComments?.length){const rows=old.map(c=>({id:String(c.id||crypto.randomUUID()),name:String(c.name||'visitante').slice(0,40),message:String(c.text||'').slice(0,240),emojis:Array.isArray(c.emojis)?c.emojis.slice(0,8):[]}));const {error:commentError}=await client.from('blog_comments').insert(rows);if(commentError)throw commentError;}}
+   const {error:markError}=await client.from('blog_content').upsert({content_key:'comments_migrated',content_value:true},{onConflict:'content_key'});if(markError)throw markError;
+ }
+ await hydrateContent();
+}
+async function uploadMedia(file,folder='posts'){
+ if(!isAdmin||!client)throw new Error('Se requiere sesión de administradora.');
+ const allowed=['image/gif','image/png','image/jpeg','image/webp','video/mp4','video/webm','video/ogg'];
+ if(!allowed.includes(file.type))throw new Error('Formato no permitido.');
+ if(file.size>50*1024*1024)throw new Error('El archivo supera el límite de 50 MB.');
+ const clean=String(file.name||'archivo').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-90)||'archivo';
+ const path=folder+'/'+crypto.randomUUID()+'-'+clean;
+ const {error}=await client.storage.from('blog-media').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw error;
+ const {data}=client.storage.from('blog-media').getPublicUrl(path);return data.publicUrl;
+}
+window.cmUploadMedia=uploadMedia;
+async function refreshComments(){
+ if(!client)return [];
+ const {data,error}=await client.from('blog_comments').select('id,name,message,emojis,created_at').order('created_at',{ascending:true});
+ if(error){console.error('No se pudieron cargar comentarios:',error);return [];}
+ const rows=(data||[]).map(c=>({id:c.id,name:c.name,text:c.message,emojis:Array.isArray(c.emojis)?c.emojis:[],created_at:c.created_at}));
+ if(window.cmUpdateComments)window.cmUpdateComments(rows);
+ return rows;
+}
+window.cmRefreshComments=refreshComments;
+window.cmSubmitComment=async(message,emojis)=>{
+ if(!client)return false;
+ const safeMessage=String(message||'').trim().slice(0,240),safeEmojis=Array.isArray(emojis)?emojis.slice(0,8).filter(name=>(window.cmEmojiAssets||[]).some(x=>x.name===name)):[];
+ if(!safeMessage&&!safeEmojis.length)return false;
+ const {error}=await client.from('blog_comments').insert({name:'visitante',message:safeMessage,emojis:safeEmojis});
+ if(error){console.error('No se pudo enviar el comentario:',error);return false;}
+ await refreshComments();return true;
+};
+window.cmDeleteComment=async(id)=>{
+ if(!isAdmin||!client)return false;
+ const {error}=await client.from('blog_comments').delete().eq('id',String(id));
+ if(error){console.error('No se pudo borrar el comentario:',error);return false;}
+ await refreshComments();return true;
+};
+function installAdminGate(){
+ makeAuthUI();
+ document.addEventListener('click',e=>{
+   const button=e.target.closest('#admin-open');if(!button)return;
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   const panel=document.getElementById('admin-panel');if(panel)panel.hidden=false;
+   const box=document.getElementById('cm-admin-login'),body=document.querySelector('#admin-panel .admin-body'),logout=document.getElementById('cm-admin-logout');
+   if(isAdmin){if(box)box.hidden=true;if(body)body.hidden=false;if(logout)logout.hidden=false;if(window.renderAdminLists)window.renderAdminLists();}
+   else{if(box)box.hidden=false;if(body)body.hidden=true;if(logout)logout.hidden=true;}
+ },true);
+}
+async function init(){
+ if(!client){console.error('Supabase JS no está disponible.');return;}
+ makeAuthUI();installAdminGate();
+ await hydrateContent();
+ const {data:{session}}=await client.auth.getSession();lastSession=session;
+ if(await checkAdmin(session)){
+   const body=document.querySelector('#admin-panel .admin-body'),box=document.getElementById('cm-admin-login'),logout=document.getElementById('cm-admin-logout');
+   if(body)body.hidden=false;if(box)box.hidden=true;if(logout)logout.hidden=false;
+   await migrateLocalContent();window.dispatchEvent(new Event('cm-admin-ready'));
+ }else{
+   const body=document.querySelector('#admin-panel .admin-body'),box=document.getElementById('cm-admin-login');if(body)body.hidden=true;if(box)box.hidden=false;
+ }
+ await refreshComments();
+ client.auth.onAuthStateChange((event,session)=>{
+   setTimeout(async()=>{
+     if(event==='SIGNED_OUT'){isAdmin=false;const body=document.querySelector('#admin-panel .admin-body'),box=document.getElementById('cm-admin-login'),logout=document.getElementById('cm-admin-logout');if(body)body.hidden=true;if(box)box.hidden=false;if(logout)logout.hidden=true;}
+     else if(session&&session!==lastSession){lastSession=session;const allowed=await checkAdmin(session);if(!allowed){await client.auth.signOut();return;}await migrateLocalContent();window.dispatchEvent(new Event('cm-admin-ready'));const body=document.querySelector('#admin-panel .admin-body'),box=document.getElementById('cm-admin-login'),logout=document.getElementById('cm-admin-logout');if(body)body.hidden=false;if(box)box.hidden=true;if(logout)logout.hidden=false;}
+   },0);
+ });
+}
+init();
 })();
 </script>
+
 </body></html>
