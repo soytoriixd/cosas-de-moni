@@ -225,7 +225,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
      <label>Enlace de imagen o video (opcional)<input id="admin-post-media" type="url" placeholder="https://..."></label>
      <label>O sube una imagen o video<input id="admin-post-file" type="file" accept="image/gif,image/png,image/jpeg,image/webp,video/mp4,video/webm,video/ogg"></label><p class="tiny" id="admin-post-upload-status" aria-live="polite"></p>
      <label class="checkline"><input id="admin-post-pin" type="checkbox"> Fijar en Recuerditos</label>
-     <button type="submit" class="admin-action">Publicar en el blog</button>
+     <div class="admin-inline-actions"><button type="submit" class="admin-action" id="admin-post-submit">Publicar en el blog</button><button type="button" class="admin-mini" id="admin-post-cancel-edit" hidden>Cancelar edición</button></div>
     </form>
     <h3>Publicaciones añadidas</h3><div id="admin-post-list" class="admin-list"><p class="tiny">Todavía no has añadido publicaciones.</p></div>
    </section>
@@ -330,6 +330,7 @@ const audio=document.getElementById('music-audio'),playBtn=document.getElementBy
 const TRACK_KEY='cosasDeMoniTracksV1',POST_KEY='cosasDeMoniPostsV1';
 let tracks=[];try{tracks=JSON.parse(localStorage.getItem(TRACK_KEY)||'[]');if(!Array.isArray(tracks))tracks=[];}catch(e){tracks=[];}
 let posts=[];try{posts=JSON.parse(localStorage.getItem(POST_KEY)||'[]');if(!Array.isArray(posts))posts=[];}catch(e){posts=[];}
+let editingPostId=null;
 let trackIndex=0,seeking=false,externalPlayerMode=null;
 const fmt=t=>{if(!Number.isFinite(t))return '0:00';let m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
 function spotifyEmbedInfo(raw){try{const u=new URL(raw);if(!['open.spotify.com','www.open.spotify.com'].includes(u.hostname))return null;const parts=u.pathname.split('/').filter(Boolean);const index=parts.findIndex(part=>['track','album','playlist','episode','show'].includes(part));if(index<0||!parts[index+1])return null;const type=parts[index],id=parts[index+1];if(!/^[A-Za-z0-9]+$/.test(id))return null;return{type,id};}catch(e){return null;}}
@@ -357,10 +358,20 @@ document.getElementById('admin-close').addEventListener('click',()=>adminPanel.h
 adminPanel.addEventListener('click',e=>{if(e.target===adminPanel)adminPanel.hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!adminPanel.hidden)adminPanel.hidden=true;});
 document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[data-admin-page]').forEach(x=>{const active=x.dataset.adminPage===btn.dataset.adminTab;x.classList.toggle('active',active);x.hidden=!active;});}));
-function renderSavedPosts(){posts.forEach(post=>{const page=document.querySelector('[data-section="'+post.section+'"]');if(!page||page.querySelector('[data-post-id="'+post.id+'"]'))return;const card=document.createElement('article');card.className='post';card.dataset.postId=post.id;const heading=document.createElement('b');heading.textContent=post.title;card.appendChild(heading);if(post.body){const paragraph=document.createElement('p');paragraph.textContent=post.body;card.appendChild(paragraph);}if(post.media){if(/\.(mp4|webm|ogg)(?:$|\?)/i.test(post.media)){const video=document.createElement('video');video.src=post.media;video.controls=true;video.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(video);}else{const img=document.createElement('img');img.src=post.media;img.alt=post.title;img.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(img);}}const stamp=document.createElement('span');stamp.className='tiny';stamp.textContent=post.date||'';card.appendChild(stamp);page.appendChild(card);});}
+function createPostCard(post){
+ const card=document.createElement('article');card.className='post';card.dataset.postId=post.id;
+ const heading=document.createElement('b');heading.textContent=post.title||'';card.appendChild(heading);
+ if(post.body){const paragraph=document.createElement('p');paragraph.textContent=post.body;card.appendChild(paragraph);}
+ if(post.media){if(/\.(mp4|webm|ogg)(?:$|[?#])/i.test(post.media)){const video=document.createElement('video');video.src=post.media;video.controls=true;video.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(video);}else{const img=document.createElement('img');img.src=post.media;img.alt=post.title||'';img.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(img);}}
+ const stamp=document.createElement('span');stamp.className='tiny';stamp.textContent=post.date||'';card.appendChild(stamp);return card;
+}
+function renderSavedPosts(){
+ document.querySelectorAll('[data-post-id]').forEach(card=>card.remove());
+ posts.forEach(post=>{const page=document.querySelector('[data-section="'+post.section+'"]');if(page)page.appendChild(createPostCard(post));});
+}
 renderSavedPosts();
 function renderAdminLists(){const postList=document.getElementById('admin-post-list'),songList=document.getElementById('admin-song-list');postList.replaceChildren();songList.replaceChildren();
- if(!posts.length){const p=document.createElement('p');p.className='tiny';p.textContent='Todavía no has añadido publicaciones.';postList.appendChild(p);}else posts.forEach((post,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=post.title+' · '+post.section;const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const removed=posts.splice(i,1)[0];const card=document.querySelector('[data-post-id="'+removed.id+'"]');if(card)card.remove();localStorage.setItem(POST_KEY,JSON.stringify(posts));renderAdminLists();window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));});row.append(label,del);postList.appendChild(row);});
+ if(!posts.length){const p=document.createElement('p');p.className='tiny';p.textContent='Todavía no has añadido publicaciones.';postList.appendChild(p);}else posts.forEach((post,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=post.title+' · '+post.section;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>beginPostEdit(post.id));const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const removed=posts.splice(i,1)[0];if(editingPostId===removed.id)cancelPostEdit();renderSavedPosts();localStorage.setItem(POST_KEY,JSON.stringify(posts));renderAdminLists();window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));});row.append(label,edit,del);postList.appendChild(row);});
  if(!tracks.length){const p=document.createElement('p');p.className='tiny';p.textContent='No hay canciones añadidas.';songList.appendChild(p);}else tracks.forEach((track,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=track.title;const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const wasCurrent=i===trackIndex;tracks.splice(i,1);saveTracks();if(!tracks.length){audio.pause();audio.removeAttribute('src');trackIndex=0;renderQueue();}else{if(i<trackIndex)trackIndex--;else if(wasCurrent)trackIndex=trackIndex%tracks.length;loadTrack(trackIndex,false);}renderAdminLists();});row.append(label,del);songList.appendChild(row);});
  document.getElementById('stat-posts').textContent=posts.length;document.getElementById('stat-songs').textContent=tracks.length;
 }
@@ -384,6 +395,28 @@ document.getElementById('admin-song-form').addEventListener('submit',async e=>{
  if(!spotifyEmbedInfo(src)&&!(/\.(mp3|ogg|wav|m4a|aac|webm)(?:$|[?#])/i.test(src))){if(status)status.textContent='Ese enlace no parece ser un archivo de audio directo. Usa un enlace .mp3/.ogg/.wav/.m4a o Spotify.';return;}
  tracks.push({title,src});saveTracks();if(tracks.length===1)loadTrack(0,false);else renderQueue();e.target.reset();if(status)status.textContent='Canción añadida ♡';renderAdminLists();
 });
+function beginPostEdit(id){
+ const post=posts.find(item=>String(item.id)===String(id));if(!post)return;
+ editingPostId=post.id;
+ document.getElementById('admin-section').value=post.section||'diario';
+ document.getElementById('admin-post-title').value=post.title||'';
+ document.getElementById('admin-post-date').value=post.dateISO||'';
+ document.getElementById('admin-post-text').value=post.body||'';
+ document.getElementById('admin-post-media').value=post.media||'';
+ document.getElementById('admin-post-file').value='';
+ document.getElementById('admin-post-pin').checked=!!post.pinned;
+ document.getElementById('admin-post-submit').textContent='Guardar cambios';
+ document.getElementById('admin-post-cancel-edit').hidden=false;
+ document.getElementById('admin-post-form').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function cancelPostEdit(){
+ editingPostId=null;
+ const form=document.getElementById('admin-post-form');form.reset();
+ document.getElementById('admin-post-submit').textContent='Publicar en el blog';
+ document.getElementById('admin-post-cancel-edit').hidden=true;
+ const status=document.getElementById('admin-post-upload-status');if(status)status.textContent='';
+}
+document.getElementById('admin-post-cancel-edit').addEventListener('click',cancelPostEdit);
 document.getElementById('admin-post-form').addEventListener('submit',async e=>{
  e.preventDefault();
  if(!window.cmIsAdmin?.()){alert('Inicia sesión como administradora para publicar.');return;}
@@ -397,11 +430,19 @@ document.getElementById('admin-post-form').addEventListener('submit',async e=>{
    catch(error){console.error(error);if(status)status.textContent='No se pudo subir el archivo. Revisa el formato y vuelve a intentarlo.';return;}
  }
  const chosenDate=document.getElementById('admin-post-date')?.value||new Date().toISOString().slice(0,10);
- const post={id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),section,title,body,media,date:new Date(chosenDate+'T12:00:00').toLocaleDateString('es-EC'),dateISO:chosenDate,pinned:!!document.getElementById('admin-post-pin')?.checked};
- posts.push(post);localStorage.setItem(POST_KEY,JSON.stringify(posts));window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));
- const page=document.querySelector('[data-section="'+section+'"]');
- if(page){const card=document.createElement('article');card.className='post';const heading=document.createElement('b');heading.textContent=title;card.appendChild(heading);if(body){const paragraph=document.createElement('p');paragraph.textContent=body;card.appendChild(paragraph);}if(media){if(/\.(mp4|webm|ogg)(?:$|\?)/i.test(media)){const video=document.createElement('video');video.src=media;video.controls=true;video.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(video);}else{const img=document.createElement('img');img.src=media;img.alt=title;img.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(img);}}card.dataset.postId=post.id;const stamp=document.createElement('span');stamp.className='tiny';stamp.textContent=post.date;card.appendChild(stamp);page.appendChild(card);}
- e.target.reset();if(document.getElementById('admin-post-upload-status'))document.getElementById('admin-post-upload-status').textContent='';renderAdminLists();
+ const postData={section,title,body,media,date:new Date(chosenDate+'T12:00:00').toLocaleDateString('es-EC'),dateISO:chosenDate,pinned:!!document.getElementById('admin-post-pin')?.checked};
+ if(editingPostId!==null){
+   const index=posts.findIndex(item=>String(item.id)===String(editingPostId));
+   if(index<0){cancelPostEdit();alert('No se encontró esa publicación.');return;}
+   posts[index]={...posts[index],...postData};
+ }else{
+   posts.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),...postData});
+ }
+ localStorage.setItem(POST_KEY,JSON.stringify(posts));window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));
+ renderSavedPosts();
+ cancelPostEdit();
+ if(document.getElementById('admin-post-upload-status'))document.getElementById('admin-post-upload-status').textContent='';
+ renderAdminLists();
 });
 // Morita: acariciar pasando suavemente el cursor; tocarla con clic la hace enfadar.
 const catpic=document.getElementById('catpic'),catstatus=document.getElementById('catstatus');
