@@ -326,9 +326,36 @@ setCat('normal','hola soy morita, acariciame');scheduleBlink();scheduleAction();
 // Morita conserva su opción de moverse y ahora tiene controles de ventana.
 const cat=document.getElementById('cat'),bar=document.getElementById('catbar'),restore=document.getElementById('cat-restore');
 let drag=false,ox=0,oy=0;
-bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(cat.classList.contains('maximized'))return;drag=true;const r=cat.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;bar.setPointerCapture(e.pointerId);});
-bar.addEventListener('pointermove',e=>{if(!drag)return;const parent=cat.parentElement.getBoundingClientRect();cat.style.position='absolute';cat.style.left=Math.max(0,Math.min(parent.width-cat.offsetWidth,e.clientX-parent.left-ox))+'px';cat.style.top=Math.max(0,Math.min(parent.height-cat.offsetHeight,e.clientY-parent.top-oy))+'px';cat.style.right='auto';cat.style.zIndex='8';});
-bar.addEventListener('pointerup',()=>drag=false);bar.addEventListener('pointercancel',()=>drag=false);
+bar.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button')||cat.classList.contains('maximized'))return;
+ drag=true;
+ const r=cat.getBoundingClientRect();
+ ox=e.clientX-r.left;oy=e.clientY-r.top;
+ // Al empezar a moverla, Morita pasa a una capa flotante independiente del diseño.
+ // Así puede recorrer toda la pantalla y no queda limitada a la columna lateral.
+ cat.style.position='fixed';
+ cat.style.left=r.left+'px';cat.style.top=r.top+'px';
+ cat.style.right='auto';cat.style.bottom='auto';cat.style.zIndex='1200';
+ bar.setPointerCapture(e.pointerId);
+ e.preventDefault();
+});
+bar.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ const maxLeft=Math.max(0,window.innerWidth-cat.offsetWidth);
+ const maxTop=Math.max(0,window.innerHeight-cat.offsetHeight);
+ const left=Math.max(0,Math.min(maxLeft,e.clientX-ox));
+ const top=Math.max(0,Math.min(maxTop,e.clientY-oy));
+ cat.style.left=left+'px';cat.style.top=top+'px';
+});
+const stopCatDrag=()=>{drag=false;};
+bar.addEventListener('pointerup',stopCatDrag);
+bar.addEventListener('pointercancel',stopCatDrag);
+window.addEventListener('resize',()=>{
+ if(cat.style.position!=='fixed'||cat.classList.contains('maximized'))return;
+ const r=cat.getBoundingClientRect();
+ cat.style.left=Math.max(0,Math.min(window.innerWidth-cat.offsetWidth,r.left))+'px';
+ cat.style.top=Math.max(0,Math.min(window.innerHeight-cat.offsetHeight,r.top))+'px';
+});
 document.getElementById('cat-minimize')?.addEventListener('click',()=>{cat.querySelector('.body').hidden=!cat.querySelector('.body').hidden;});
 document.getElementById('cat-maximize')?.addEventListener('click',()=>{cat.classList.toggle('maximized');});
 document.getElementById('cat-close')?.addEventListener('click',()=>{cat.hidden=true;restore.hidden=false;});
