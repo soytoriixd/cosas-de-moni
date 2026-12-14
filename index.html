@@ -168,6 +168,13 @@ body[data-theme="dark"] .desktop.site-background-active{background:transparent!i
  .catwindow{width:clamp(88px,25vw,118px);right:8px;bottom:8px}
  .admin-body{padding:9px}.admin-form{padding:8px}
 }
+
+/* Banner: keep the uploaded image visible in both themes. */
+.page[data-section="inicio"] .placeholder{position:relative;isolation:isolate;}
+.page[data-section="inicio"] .placeholder .home-banner-image{display:block!important;visibility:visible!important;opacity:1!important;filter:none!important;mix-blend-mode:normal!important;position:relative!important;z-index:1!important;width:100%!important;max-width:100%!important;height:190px!important;object-fit:cover!important;object-position:center!important;border:0!important;background:transparent!important;}
+body[data-theme="dark"] .page[data-section="inicio"] .placeholder{background:#28212f!important;color:#c4a9ce!important;}
+body[data-theme="dark"] .page[data-section="inicio"] .placeholder .home-banner-image{display:block!important;visibility:visible!important;opacity:1!important;filter:none!important;}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -565,17 +572,22 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
      banner.style.overflow='hidden';
      if(home.banner){
        const bannerImg=document.createElement('img');
-       bannerImg.src=home.banner;
+       bannerImg.className='home-banner-image';
        bannerImg.alt='Banner de cosas de moni';
        bannerImg.loading='eager';
        bannerImg.decoding='async';
-       bannerImg.style.display='block';
-       bannerImg.style.width='100%';
-       bannerImg.style.height='190px';
-       bannerImg.style.objectFit='cover';
-       bannerImg.style.objectPosition='center';
-       bannerImg.style.borderRadius='6px';
+       bannerImg.referrerPolicy='no-referrer';
+       bannerImg.addEventListener('error',()=>{
+         console.error('No se pudo cargar la imagen del banner:',home.banner);
+         banner.dataset.bannerLoadError='true';
+         banner.setAttribute('aria-label','No se pudo cargar el banner. Comprueba que el enlace de la imagen siga disponible.');
+       },{once:true});
+       bannerImg.addEventListener('load',()=>{
+         delete banner.dataset.bannerLoadError;
+         banner.removeAttribute('aria-label');
+       },{once:true});
        banner.appendChild(bannerImg);
+       bannerImg.src=home.banner;
      }else{
        banner.textContent='Aquí irá tu banner';
      }
@@ -584,6 +596,13 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    if(cards[1])cards[1].querySelector('p').textContent=home.status;
  }
  $('home-description').value=home.description;$('home-status').value=home.status;$('home-banner').value=home.banner;
+ // Refresh the banner from saved content whenever the appearance changes.
+ function refreshHomeBanner(){
+   try{const saved=JSON.parse(localStorage.getItem(keys.home)||'null');if(saved&&typeof saved==='object')home={...home,...saved};}catch(error){console.warn('No se pudo volver a leer la configuración del banner:',error)}
+   paintHome();
+ }
+ document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>requestAnimationFrame(refreshHomeBanner)));
+ new MutationObserver(()=>requestAnimationFrame(refreshHomeBanner)).observe(document.body,{attributes:true,attributeFilter:['data-theme']});
  $('home-edit-form').addEventListener('submit',async e=>{
    e.preventDefault();if(!window.cmIsAdmin?.())return;
    let banner=$('home-banner').value.trim();const input=$('home-banner-file'),file=input?.files?.[0],uploadStatus=$('home-banner-upload-status');
