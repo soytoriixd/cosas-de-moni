@@ -175,6 +175,26 @@ body[data-theme="dark"] .desktop.site-background-active{background:transparent!i
 body[data-theme="dark"] .page[data-section="inicio"] .placeholder{background:#28212f!important;color:#c4a9ce!important;}
 body[data-theme="dark"] .page[data-section="inicio"] .placeholder .home-banner-image{display:block!important;visibility:visible!important;opacity:1!important;filter:none!important;}
 
+
+/* Chat tipo burbujas con desplazamiento interno y borde arcoíris */
+.chat-messages{max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding:5px 7px 8px 4px;scrollbar-width:thin;scrollbar-color:#bd8cc9 transparent;border-radius:9px}
+.chat-messages{--chat-scroll-progress:0;max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding:8px 9px 10px 6px;scrollbar-width:thin;scrollbar-color:#bd8cc9 transparent;border-radius:9px;display:flex;flex-direction:column;align-items:stretch}
+.chatmsg{--bubble-bg:#fff8ff;--rainbow-y:0px;position:relative;isolation:isolate;max-width:88%;width:fit-content;align-self:flex-start;padding:9px 11px!important;border:2px solid transparent!important;border-radius:14px 14px 14px 4px!important;background:linear-gradient(var(--bubble-bg),var(--bubble-bg)) padding-box,repeating-linear-gradient(to bottom,#ff3434 0 30px,#ff982e 30px 60px,#ffe34b 60px 90px,#45c96a 90px 120px,#48d8e7 120px 150px,#4385ff 150px 180px,#9a58db 180px 210px,#f07bbd 210px 240px) border-box!important;background-size:100% 100%,100% 240px!important;background-position:0 0,0 calc(-1 * var(--rainbow-y))!important;background-repeat:no-repeat,repeat-y!important;margin:8px 0!important;overflow-wrap:anywhere}
+.chatmsg.chatmsg-admin{align-self:flex-end!important;margin-left:auto!important;margin-right:2px;border-radius:14px 14px 4px 14px!important}
+.chatmsg b{display:block;margin-bottom:3px}
+.chatmsg time{display:block;font-size:10px;opacity:.7;text-align:right;margin-top:5px}
+.chat-selected-emoji{position:relative;display:inline-flex;cursor:pointer;border:1px solid #c7b1d2;border-radius:7px;padding:2px;background:transparent}
+.chat-selected-emoji img{width:28px;height:28px;object-fit:contain;pointer-events:none}
+.chat-selected-emoji::after{content:'×';position:absolute;right:-4px;top:-7px;background:#fff;color:#8a568c;border-radius:50%;font-size:12px;line-height:14px;width:14px;text-align:center}
+.chatinput-stack{display:flex;flex-direction:column;gap:6px}
+.chatinput-stack>#chat-nickname{width:100%;box-sizing:border-box;border:1px solid #c7b1d2;border-radius:6px;padding:8px;font-size:12px}
+.chat-reply-form{display:none;gap:5px;flex-wrap:wrap;margin-top:6px;width:100%}
+.chat-reply-form input{flex:1;min-width:120px;padding:6px;border:1px solid #c7b1d2;border-radius:5px}
+.chat-reply-form button,.chat-reply-trigger{font-size:11px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.chatmsg-admin .chat-reply-label{font-size:10px;opacity:.75;display:block;margin-bottom:3px}
+body[data-theme="dark"] .chatmsg{--bubble-bg:#211a29;color:#f4eaf7!important;background:linear-gradient(var(--bubble-bg),var(--bubble-bg)) padding-box,repeating-linear-gradient(to bottom,#ff3434 0 30px,#ff982e 30px 60px,#ffe34b 60px 90px,#45c96a 90px 120px,#48d8e7 120px 150px,#4385ff 150px 180px,#9a58db 180px 210px,#f07bbd 210px 240px) border-box!important;border-color:transparent!important;background-size:100% 100%,100% 240px!important;background-position:0 0,0 calc(-1 * var(--rainbow-y))!important;background-repeat:no-repeat,repeat-y!important}
+body[data-theme="dark"] .chat-messages{scrollbar-color:#80628e transparent}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -200,7 +220,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
 <section class="page" data-section="gustos"><h2><img id="heading-gustos">Mis gustos</h2><div class="post">Favoritos y obsesiones actuales.</div></section>
 <section class="page" data-section="deseos"><h2><img id="heading-deseos">Lista de deseos</h2><div class="post">Las cositas que me gustaría conseguir.</div></section></main>
 <aside class="side"><section class="window"><div class="title"><img id="note-icon">Notita</div><div class="body"><p>Un mensajito que siempre estará aquí.</p></div></section>
-<section class="window"><div class="title"><img id="chat-icon">Chat</div><div class="body"><div class="chatmsg"><b>visitante</b><br>holiii, qué lindo blog<div class="reactions" id="r1"></div></div><div class="chatmsg"><b>moni</b><br>gracias por pasar<div class="reactions" id="r2"></div></div><p class="tiny">Mensajes y respuestas de visitantes.</p><div class="chatinput"><input id="chat-draft" placeholder="escribe un mensaje..." maxlength="240"><button id="chat-send" title="Enviar"><img id="send-icon" alt="Enviar"></button></div><p class="tiny" id="chat-status" hidden aria-live="polite"></p><div class="emoji-toggle-row"><button type="button" id="emoji-toggle" class="emoji-toggle">añadir emoji</button></div><div id="emoji-picker" class="emoji-picker" hidden aria-label="Emojis de gatitos"></div></div></section>
+<section class="window"><div class="title"><img id="chat-icon">Chat</div><div class="body"><div id="chat-messages" class="chat-messages" aria-live="polite"><div class="chatmsg"><b>visitante</b><br>holiii, qué lindo blog<div class="reactions" id="r1"></div></div><div class="chatmsg chatmsg-admin"><b>moni</b><br>gracias por pasar<div class="reactions" id="r2"></div></div></div><p class="tiny">Mensajes y respuestas de visitantes.</p><div class="chatinput chatinput-stack"><input id="chat-nickname" placeholder="tu apodo" maxlength="24" aria-label="Tu apodo"><div class="chatinput"><input id="chat-draft" placeholder="escribe un mensaje..." maxlength="240"><button id="chat-send" title="Enviar"><img id="send-icon" alt="Enviar"></button></div></div><p class="tiny" id="chat-status" hidden aria-live="polite"></p><div class="emoji-toggle-row"><button type="button" id="emoji-toggle" class="emoji-toggle">añadir emoji</button></div><div id="emoji-picker" class="emoji-picker" hidden aria-label="Emojis de gatitos"></div></div></section>
 <section class="window catwindow" id="cat"><div class="title" id="catbar"><img id="pet-icon" alt=""> <span class="cat-title-text">Morita</span><div class="window-controls" aria-label="Controles de ventana"><button type="button" class="window-control" id="cat-minimize" aria-label="Minimizar" title="Minimizar">−</button><button type="button" class="window-control" id="cat-maximize" aria-label="Maximizar" title="Maximizar">□</button><button type="button" class="window-control close" id="cat-close" aria-label="Cerrar" title="Cerrar">×</button></div></div><div class="body"><img class="catpic" id="catpic" alt="Morita, gatita virtual"><p id="catstatus" style="text-align:center">hola soy morita, acariciame</p></div></section><button type="button" id="cat-restore" class="cat-restore" hidden>🐾 Mostrar a Morita</button></aside></div>
 <section id="admin-panel" class="admin-overlay" hidden aria-label="Panel de administración">
  <div class="admin-window window">
@@ -227,7 +247,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
      <label class="checkline"><input id="admin-post-pin" type="checkbox"> Fijar en Recuerditos</label>
      <div class="admin-inline-actions"><button type="submit" class="admin-action" id="admin-post-submit">Publicar en el blog</button><button type="button" class="admin-mini" id="admin-post-cancel-edit" hidden>Cancelar edición</button></div>
     </form>
-    <h3>Publicaciones añadidas</h3><div id="admin-post-list" class="admin-list"><p class="tiny">Todavía no has añadido publicaciones.</p></div>
+    <h3>Publicaciones añadidas</h3><div id="admin-post-list" class="admin-list"><p class="tiny">Todavía no has añadido publicaciones.</p></div><h3>Editar dibujos y animaciones</h3><div id="admin-drawing-list" class="admin-list"><p class="tiny">Todavía no has añadido dibujos.</p></div>
    </section>
 
    <section class="admin-page" data-admin-page="home-admin" hidden>
@@ -263,7 +283,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
      <label>Contenido<textarea id="taste-body" rows="3" maxlength="700" placeholder="tus favoritos, recomendaciones u obsesiones..."></textarea></label>
      <div class="admin-inline-actions"><button class="admin-action" type="submit" id="taste-submit">Añadir mini sección</button><button class="admin-mini" type="button" id="taste-cancel-edit" hidden>Cancelar edición</button></div>
     </form>
-    <div id="taste-list" class="admin-list"></div>
+    <p class="tiny" id="taste-status" role="status" aria-live="polite"></p><div id="taste-list" class="admin-list"></div>
    </section>
    <section class="admin-page" data-admin-page="wishlist-admin" hidden>
     <h3>Añadir a tu lista de deseos</h3>
@@ -273,7 +293,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
      <label>Nota opcional<input id="wish-note" maxlength="180" placeholder="color, tamaño, por qué lo quieres..."></label>
      <div class="admin-inline-actions"><button class="admin-action" type="submit" id="wish-submit">Añadir a la lista</button><button class="admin-mini" type="button" id="wish-cancel-edit" hidden>Cancelar edición</button></div>
     </form>
-    <div id="wish-list-admin" class="admin-list"></div>
+    <p class="tiny" id="wish-status" role="status" aria-live="polite"></p><div id="wish-list-admin" class="admin-list"></div>
     <p class="tiny">Puedes pegar enlaces de Temu, AliExpress, Amazon u otra tienda. Se abrirán en la página de la tienda; no hace falta vincular una cuenta.</p>
    </section>
    <section class="admin-page" data-admin-page="comments-admin" hidden>
@@ -374,8 +394,11 @@ renderSavedPosts();
 function renderAdminLists(){const postList=document.getElementById('admin-post-list'),songList=document.getElementById('admin-song-list');postList.replaceChildren();songList.replaceChildren();
  if(!posts.length){const p=document.createElement('p');p.className='tiny';p.textContent='Todavía no has añadido publicaciones.';postList.appendChild(p);}else posts.forEach((post,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=post.title+' · '+post.section;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>beginPostEdit(post.id));const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const removed=posts.splice(i,1)[0];if(editingPostId===removed.id)cancelPostEdit();renderSavedPosts();localStorage.setItem(POST_KEY,JSON.stringify(posts));renderAdminLists();window.cmPosts=posts;window.dispatchEvent(new Event('cm-posts-updated'));});row.append(label,edit,del);postList.appendChild(row);});
  if(!tracks.length){const p=document.createElement('p');p.className='tiny';p.textContent='No hay canciones añadidas.';songList.appendChild(p);}else tracks.forEach((track,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=track.title;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>beginTrackEdit(i));const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',()=>{const wasCurrent=i===trackIndex;tracks.splice(i,1);if(editingTrackIndex===i)cancelTrackEdit();else if(editingTrackIndex!==null&&i<editingTrackIndex)editingTrackIndex--;saveTracks();if(!tracks.length){audio.pause();audio.removeAttribute('src');trackIndex=0;renderQueue();}else{if(i<trackIndex)trackIndex--;else if(wasCurrent)trackIndex=trackIndex%tracks.length;loadTrack(trackIndex,false);}renderAdminLists();});row.append(label,edit,del);songList.appendChild(row);});
+ const drawingList=document.getElementById('admin-drawing-list');
+ if(drawingList){drawingList.replaceChildren();const drawings=posts.filter(post=>post.section==='dibujitos');if(!drawings.length){const empty=document.createElement('p');empty.className='tiny';empty.textContent='Todavía no has añadido dibujos.';drawingList.append(empty);}else drawings.forEach(post=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=post.title||'Dibujo sin título';const edit=document.createElement('button');edit.type='button';edit.className='admin-mini';edit.textContent='Editar dibujo';edit.addEventListener('click',()=>beginPostEdit(post.id));row.append(label,edit);drawingList.append(row);});}
  document.getElementById('stat-posts').textContent=posts.length;document.getElementById('stat-songs').textContent=tracks.length;
 }
+window.renderAdminLists=renderAdminLists;
 function beginTrackEdit(index){const track=tracks[index];if(!track)return;editingTrackIndex=index;document.getElementById('admin-song-title').value=track.title||'';document.getElementById('admin-song-url').value=track.src||'';document.getElementById('admin-song-file').value='';document.getElementById('admin-song-submit').textContent='Guardar cambios';document.getElementById('admin-song-cancel-edit').hidden=false;document.getElementById('admin-song-form').scrollIntoView({behavior:'smooth',block:'start'});}
 function cancelTrackEdit(){editingTrackIndex=null;document.getElementById('admin-song-form').reset();document.getElementById('admin-song-submit').textContent='Añadir a la lista';document.getElementById('admin-song-cancel-edit').hidden=true;const status=document.getElementById('admin-song-upload-status');if(status)status.textContent='';}
 document.getElementById('admin-song-cancel-edit').addEventListener('click',cancelTrackEdit);
@@ -415,6 +438,7 @@ function beginPostEdit(id){
  document.getElementById('admin-post-cancel-edit').hidden=false;
  document.getElementById('admin-post-form').scrollIntoView({behavior:'smooth',block:'start'});
 }
+window.cmBeginPostEdit=beginPostEdit;
 function cancelPostEdit(){
  editingPostId=null;
  const form=document.getElementById('admin-post-form');form.reset();
@@ -529,11 +553,14 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    const preview = document.createElement('div');
    preview.id = 'chat-selected-emojis';
    preview.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;margin-top:6px';
-   chosen.forEach(item => {
-     const img = document.createElement('img');
-     img.src = item.data; img.alt = item.name;
-     img.style.cssText = 'width:28px;height:28px;object-fit:contain';
-     preview.appendChild(img);
+   chosen.forEach((item, index) => {
+     const remove = document.createElement('button');
+     remove.type = 'button'; remove.className = 'chat-selected-emoji';
+     remove.title = 'Quitar este emoji'; remove.setAttribute('aria-label', 'Quitar emoji');
+     const img = document.createElement('img'); img.src = item.data; img.alt = item.name;
+     remove.appendChild(img);
+     remove.addEventListener('click', () => { chosen.splice(index, 1); renderDraftEmojis(); });
+     preview.appendChild(remove);
    });
    draft.parentElement.insertAdjacentElement('afterend', preview);
  }
@@ -548,7 +575,8 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    send.disabled = true;
    const status = document.getElementById('chat-status');
    if (status) { status.hidden = false; status.textContent = 'enviando…'; }
-   const ok = await window.cmSubmitComment(text, chosen.map(item => item.name));
+   const nickname = document.getElementById('chat-nickname')?.value.trim() || 'Visitante';
+   const ok = await window.cmSubmitComment(text, chosen.map(item => item.name), nickname);
    send.disabled = false;
    if (!ok) { if (status) status.textContent = 'no se pudo enviar. intenta de nuevo más tarde.'; return; }
    draft.value = ''; chosen = [];
@@ -559,7 +587,10 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
  }
  send.addEventListener('click', sendMessage);
  draft.addEventListener('keydown', e => {
-   if (e.key === 'Enter') sendMessage();
+   if (e.key === 'Enter') { e.preventDefault(); sendMessage(); return; }
+   if ((e.key === 'Backspace' || e.key === 'Delete') && draft.selectionStart === 0 && draft.selectionEnd === 0 && chosen.length) {
+     e.preventDefault(); chosen.pop(); renderDraftEmojis();
+   }
  });
 })();
 </script>
@@ -675,47 +706,70 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
  const noteText=noteBody?.querySelector('p');
  if(noteText){noteText.textContent=note;$('note-message').value=note}
  $('note-edit-form').addEventListener('submit',e=>{e.preventDefault();note=$('note-message').value.trim();save(keys.note,note);if(noteText)noteText.textContent=note});
- // Taste mini-sections.
+ // Taste mini-sections: load the latest saved list before editing and confirm the remote save.
  let editingTasteIndex=null;
  function cancelTasteEdit(){editingTasteIndex=null;$('taste-form').reset();$('taste-submit').textContent='Añadir mini sección';$('taste-cancel-edit').hidden=true;}
  $('taste-cancel-edit').addEventListener('click',cancelTasteEdit);
+ function loadTastes(){const value=read(keys.tastes,[]);return Array.isArray(value)?value:[];}
  function renderTastes(){
-   const host=$('taste-list');host.replaceChildren();
-   tastes.forEach((t,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=t.title;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.onclick=()=>{editingTasteIndex=i;$('taste-title').value=t.title||'';$('taste-body').value=t.body||'';$('taste-submit').textContent='Guardar cambios';$('taste-cancel-edit').hidden=false;$('taste-form').scrollIntoView({behavior:'smooth',block:'start'});};const del=document.createElement('button');del.className='admin-delete';del.textContent='Eliminar';del.onclick=()=>{tastes.splice(i,1);if(editingTasteIndex===i)cancelTasteEdit();else if(editingTasteIndex!==null&&i<editingTasteIndex)editingTasteIndex--;save(keys.tastes,tastes);renderTastes();paintTastes()};row.append(label,edit,del);host.append(row)});
+   tastes=loadTastes();const host=$('taste-list');host.replaceChildren();
+   tastes.forEach((t,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=t.title||'Mini sección';const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>{tastes=loadTastes();const current=tastes[i];if(!current)return;editingTasteIndex=i;$('taste-title').value=current.title||'';$('taste-body').value=current.body||'';$('taste-submit').textContent='Guardar cambios';$('taste-cancel-edit').hidden=false;$('taste-status').textContent='Editando: '+(current.title||'mini sección');$('taste-form').scrollIntoView({behavior:'smooth',block:'start'});});const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',async()=>{if(!window.cmIsAdmin?.()){$('taste-status').textContent='Inicia sesión como administradora.';return;}const latest=loadTastes();latest.splice(i,1);try{await window.cmSaveContent('cmTastesV1',latest);tastes=latest;if(editingTasteIndex===i)cancelTasteEdit();else if(editingTasteIndex!==null&&i<editingTasteIndex)editingTasteIndex--;renderTastes();paintTastes();$('taste-status').textContent='Mini sección eliminada.';}catch(error){$('taste-status').textContent=error.message;}});row.append(label,edit,del);host.append(row)});
  }
- function paintTastes(){
-   const page=document.querySelector('[data-section="gustos"]');if(!page)return;
-   page.querySelectorAll('[data-taste-card]').forEach(n=>n.remove());
-   tastes.forEach(t=>{const card=document.createElement('article');card.className='post';card.dataset.tasteCard='1';const h=document.createElement('b');h.textContent=t.title;const p=document.createElement('p');p.textContent=t.body;card.append(h,p);page.append(card)});
- }
- $('taste-form').addEventListener('submit',e=>{e.preventDefault();const item={title:$('taste-title').value.trim(),body:$('taste-body').value.trim()};if(editingTasteIndex!==null){tastes[editingTasteIndex]={...tastes[editingTasteIndex],...item};cancelTasteEdit()}else{tastes.push(item);e.target.reset()}save(keys.tastes,tastes);renderTastes();paintTastes()});
- // Wishlist with external store links.
+ function paintTastes(){const page=document.querySelector('[data-section="gustos"]');if(!page)return;page.querySelectorAll('[data-taste-card]').forEach(n=>n.remove());tastes.forEach(t=>{const card=document.createElement('article');card.className='post';card.dataset.tasteCard='1';const h=document.createElement('b');h.textContent=t.title||'';const p=document.createElement('p');p.textContent=t.body||'';card.append(h,p);page.append(card)});}
+ $('taste-form').addEventListener('submit',async e=>{e.preventDefault();if(!window.cmIsAdmin?.()){$('taste-status').textContent='Inicia sesión como administradora para editar tus gustos.';return;}const latest=loadTastes();const item={title:$('taste-title').value.trim(),body:$('taste-body').value.trim()};if(!item.title){$('taste-status').textContent='Escribe un nombre para la mini sección.';return;}if(editingTasteIndex!==null){if(!latest[editingTasteIndex]){$('taste-status').textContent='No se encontró esa mini sección. Actualiza la lista e inténtalo otra vez.';return;}latest[editingTasteIndex]={...latest[editingTasteIndex],...item};}else latest.push(item);$('taste-submit').disabled=true;$('taste-status').textContent='Guardando cambios…';try{await window.cmSaveContent('cmTastesV1',latest);tastes=latest;cancelTasteEdit();renderTastes();paintTastes();$('taste-status').textContent='Tus gustos se actualizaron correctamente ♡';}catch(error){$('taste-status').textContent=error.message||'No se pudieron guardar los cambios.';}finally{$('taste-submit').disabled=false;}});
+ // Wishlist: same confirmed save flow, with the item re-read from the latest saved list.
  let editingWishIndex=null;
  function cancelWishEdit(){editingWishIndex=null;$('wish-form').reset();$('wish-submit').textContent='Añadir a la lista';$('wish-cancel-edit').hidden=true;}
  $('wish-cancel-edit').addEventListener('click',cancelWishEdit);
+ function loadWishes(){const value=read(keys.wishes,[]);return Array.isArray(value)?value:[];}
  function renderWishes(){
-   const host=$('wish-list-admin');host.replaceChildren();
-   wishes.forEach((w,i)=>{const row=document.createElement('div');row.className='admin-list-item';const a=document.createElement('a');a.href=w.url;a.target='_blank';a.rel='noopener';a.textContent=w.title;const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.onclick=()=>{editingWishIndex=i;$('wish-title').value=w.title||'';$('wish-url').value=w.url||'';$('wish-note').value=w.note||'';$('wish-submit').textContent='Guardar cambios';$('wish-cancel-edit').hidden=false;$('wish-form').scrollIntoView({behavior:'smooth',block:'start'});};const del=document.createElement('button');del.className='admin-delete';del.textContent='Eliminar';del.onclick=()=>{wishes.splice(i,1);if(editingWishIndex===i)cancelWishEdit();else if(editingWishIndex!==null&&i<editingWishIndex)editingWishIndex--;save(keys.wishes,wishes);renderWishes();paintWishes()};row.append(a,edit,del);host.append(row)});
+   wishes=loadWishes();const host=$('wish-list-admin');host.replaceChildren();
+   wishes.forEach((w,i)=>{const row=document.createElement('div');row.className='admin-list-item';const a=document.createElement('a');a.href=w.url||'#';a.target='_blank';a.rel='noopener';a.textContent=w.title||'Elemento de la lista';const edit=document.createElement('button');edit.className='admin-mini';edit.type='button';edit.textContent='Editar';edit.addEventListener('click',()=>{wishes=loadWishes();const current=wishes[i];if(!current)return;editingWishIndex=i;$('wish-title').value=current.title||'';$('wish-url').value=current.url||'';$('wish-note').value=current.note||'';$('wish-submit').textContent='Guardar cambios';$('wish-cancel-edit').hidden=false;$('wish-status').textContent='Editando: '+(current.title||'elemento de la lista');$('wish-form').scrollIntoView({behavior:'smooth',block:'start'});});const del=document.createElement('button');del.className='admin-delete';del.type='button';del.textContent='Eliminar';del.addEventListener('click',async()=>{if(!window.cmIsAdmin?.()){$('wish-status').textContent='Inicia sesión como administradora.';return;}const latest=loadWishes();latest.splice(i,1);try{await window.cmSaveContent('cmWishesV1',latest);wishes=latest;if(editingWishIndex===i)cancelWishEdit();else if(editingWishIndex!==null&&i<editingWishIndex)editingWishIndex--;renderWishes();paintWishes();$('wish-status').textContent='Elemento eliminado de tu lista.';}catch(error){$('wish-status').textContent=error.message;}});row.append(a,edit,del);host.append(row)});
  }
- function paintWishes(){
-   const page=document.querySelector('[data-section="deseos"]');if(!page)return;
-   page.querySelectorAll('[data-wish-card]').forEach(n=>n.remove());
-   wishes.forEach(w=>{const card=document.createElement('article');card.className='post wishlist-item';card.dataset.wishCard='1';const a=document.createElement('a');a.href=w.url;a.target='_blank';a.rel='noopener';a.textContent=w.title+' ↗';card.append(a);if(w.note){const p=document.createElement('p');p.textContent=w.note;card.append(p)}page.append(card)});
- }
- $('wish-form').addEventListener('submit',e=>{e.preventDefault();const item={title:$('wish-title').value.trim(),url:$('wish-url').value.trim(),note:$('wish-note').value.trim()};if(editingWishIndex!==null){wishes[editingWishIndex]={...wishes[editingWishIndex],...item};cancelWishEdit()}else{wishes.push(item);e.target.reset()}save(keys.wishes,wishes);renderWishes();paintWishes()});
- // Delete individual comments from the public chat.
+ function paintWishes(){const page=document.querySelector('[data-section="deseos"]');if(!page)return;page.querySelectorAll('[data-wish-card]').forEach(n=>n.remove());wishes.forEach(w=>{const card=document.createElement('article');card.className='post wishlist-item';card.dataset.wishCard='1';const a=document.createElement('a');a.href=w.url||'#';a.target='_blank';a.rel='noopener';a.textContent=(w.title||'')+' ↗';card.append(a);if(w.note){const p=document.createElement('p');p.textContent=w.note;card.append(p)}page.append(card)});}
+ $('wish-form').addEventListener('submit',async e=>{e.preventDefault();if(!window.cmIsAdmin?.()){$('wish-status').textContent='Inicia sesión como administradora para editar tu lista.';return;}const latest=loadWishes();const item={title:$('wish-title').value.trim(),url:$('wish-url').value.trim(),note:$('wish-note').value.trim()};if(!item.title||!item.url){$('wish-status').textContent='Completa el nombre y el enlace del producto.';return;}try{const parsed=new URL(item.url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch{$('wish-status').textContent='Escribe un enlace válido que comience con https://';return;}if(editingWishIndex!==null){if(!latest[editingWishIndex]){$('wish-status').textContent='No se encontró ese elemento. Actualiza la lista e inténtalo otra vez.';return;}latest[editingWishIndex]={...latest[editingWishIndex],...item};}else latest.push(item);$('wish-submit').disabled=true;$('wish-status').textContent='Guardando cambios…';try{await window.cmSaveContent('cmWishesV1',latest);wishes=latest;cancelWishEdit();renderWishes();paintWishes();$('wish-status').textContent='Tu lista de deseos se actualizó correctamente ♡';}catch(error){$('wish-status').textContent=error.message||'No se pudieron guardar los cambios.';}finally{$('wish-submit').disabled=false;}});
+ // Chat messages: public nicknames, dates, admin replies, and deletion.
  function renderComments(){
-   const host=$('comment-admin-list');host.replaceChildren();
-   const chat=document.querySelectorAll('.chatmsg');
-   comments.forEach((c,i)=>{const row=document.createElement('div');row.className='admin-list-item';const label=document.createElement('span');label.textContent=c.name+': '+c.text;const del=document.createElement('button');del.className='admin-delete';del.textContent='Borrar';del.onclick=async()=>{if(!window.cmDeleteComment)return;const ok=await window.cmDeleteComment(c.id);if(ok){comments=comments.filter(x=>x.id!==c.id);renderComments();paintComments()}};row.append(label,del);host.append(row)});
+   const host=$('comment-admin-list');if(!host)return;host.replaceChildren();
+   comments.forEach(c=>{
+     const row=document.createElement('div');row.className='admin-list-item';
+     const label=document.createElement('span');label.textContent=(c.name||'Visitante')+': '+(c.text||'');
+     const actions=document.createElement('div');actions.style.cssText='display:flex;gap:5px;flex-wrap:wrap';
+     const reply=document.createElement('button');reply.className='chat-reply-trigger';reply.textContent='Responder';
+     reply.onclick=()=>{
+       const old=row.querySelector('.chat-reply-form');if(old){old.remove();return;}
+       const form=document.createElement('form');form.className='chat-reply-form';form.style.display='flex';
+       const input=document.createElement('input');input.maxLength=240;input.placeholder='Escribe tu respuesta como Moni…';input.required=true;
+       const send=document.createElement('button');send.type='submit';send.textContent='Enviar';
+       const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancelar';cancel.onclick=()=>form.remove();
+       form.append(input,send,cancel);row.append(form);input.focus();
+       form.onsubmit=async ev=>{ev.preventDefault();send.disabled=true;const ok=await window.cmSubmitAdminReply?.(input.value.trim(),String(c.name||'Visitante').split('\u2063')[0]);send.disabled=false;if(ok)form.remove();else alert('No se pudo enviar la respuesta. Revisa tu conexión e inténtalo de nuevo.');};
+     };
+     const del=document.createElement('button');del.className='admin-delete';del.textContent='Borrar';
+     del.onclick=async()=>{if(!window.cmDeleteComment)return;const ok=await window.cmDeleteComment(c.id);if(ok){comments=comments.filter(x=>x.id!==c.id);renderComments();paintComments()}};
+     actions.append(reply,del);row.append(label,actions);host.append(row);
+   });
  }
  function paintComments(){
-   const host=document.querySelector('.layout > .side:last-child > .window:nth-child(2) .body');if(!host)return;
-   host.querySelectorAll('.chatmsg').forEach(n=>n.remove());
-   const intro=host.querySelector('p.tiny');comments.forEach(c=>{const box=document.createElement('div');box.className='chatmsg';const b=document.createElement('b');b.textContent=c.name;const text=document.createElement('div');text.textContent=c.text||'';box.append(b,text);if(Array.isArray(c.emojis)&&c.emojis.length){const row=document.createElement('div');row.className='reactions';c.emojis.forEach(name=>{const item=(window.cmEmojiAssets||[]).find(x=>x.name===name);if(item){const img=document.createElement('img');img.src=item.data;img.alt=name;img.className='inline-chat-emoji';row.append(img)}});box.append(row)}host.insertBefore(box,intro)});
+   const host=$('chat-messages');if(!host)return;host.replaceChildren();
+   const mySenderToken=localStorage.getItem('cmChatSenderToken')||'';
+ comments.forEach(c=>{
+     const rawName=String(c.name||'Visitante');
+     const marker=rawName.split('\u2063');
+     const displayName=marker[0]||'Visitante';
+     const isMine=(marker.length>1 && mySenderToken && marker[1]===mySenderToken) || displayName.startsWith('Moni');
+     const box=document.createElement('div');box.className='chatmsg'+(isMine?' chatmsg-admin':'');
+     const b=document.createElement('b');b.textContent=displayName;box.append(b);
+     const text=document.createElement('div');text.textContent=c.text||'';box.append(text);
+     if(Array.isArray(c.emojis)&&c.emojis.length){const row=document.createElement('div');row.className='reactions';c.emojis.forEach(name=>{const item=(window.cmEmojiAssets||[]).find(x=>x.name===name);if(item){const img=document.createElement('img');img.src=item.data;img.alt=name;img.className='inline-chat-emoji';row.append(img)}});box.append(row)}
+     const date=document.createElement('time');const d=c.created_at?new Date(c.created_at):null;date.textContent=d&&!isNaN(d)?new Intl.DateTimeFormat('es-EC',{dateStyle:'short',timeStyle:'short'}).format(d):'Ahora';box.append(date);host.append(box);
+   });
+   host.scrollTop=host.scrollHeight;
  }
- // For this prototype, the two demo chat messages are editable/deletable in the admin list.
- 
+ const chatScroll=$('chat-messages');
+ function updateChatRainbow(){if(!chatScroll)return;chatScroll.querySelectorAll('.chatmsg').forEach(bubble=>{bubble.style.setProperty('--rainbow-y',Math.max(0,bubble.offsetTop)+'px');});}
+ if(chatScroll){chatScroll.addEventListener('scroll',updateChatRainbow,{passive:true});new MutationObserver(updateChatRainbow).observe(chatScroll,{childList:true,subtree:true});window.addEventListener('resize',updateChatRainbow);updateChatRainbow();}
+
  // Calendar is derived from publication dates, so it always stays in sync with saved posts.
  let calendarMonth=new Date();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
  let selectedCalendarDate=new Date().toISOString().slice(0,10);
@@ -903,6 +957,7 @@ async function upsertContent(key,value){
  const {error}=await client.from('blog_content').upsert({content_key,content_value:value,updated_at:new Date().toISOString()},{onConflict:'content_key'});
  if(error){console.error('No se pudo guardar '+content_key+':',error);return false;}return true;
 }
+window.cmSaveContent=async(key,value)=>{if(!isAdmin)throw new Error('Inicia sesión como administradora para guardar cambios.');if(!contentKeys[key])throw new Error('No se reconoce esta sección.');const ok=await upsertContent(key,value);if(!ok)throw new Error('Supabase no pudo guardar los cambios. Revisa tu conexión y los permisos de blog_content.');originalSet.call(localStorage,key,JSON.stringify(value));return true;};
 Storage.prototype.setItem=function(key,value){
  if(this===localStorage&&!hydrating&&contentKeys[key]){
    if(!isAdmin){console.warn('Cambio bloqueado: se requiere sesión de administradora.');return;}
@@ -961,12 +1016,25 @@ async function refreshComments(){
  return rows;
 }
 window.cmRefreshComments=refreshComments;
-window.cmSubmitComment=async(message,emojis)=>{
+window.cmSubmitComment=async(message,emojis,nickname)=>{
  if(!client)return false;
  const safeMessage=String(message||'').trim().slice(0,240),safeEmojis=Array.isArray(emojis)?emojis.slice(0,8).filter(name=>(window.cmEmojiAssets||[]).some(x=>x.name===name)):[];
+ const visibleName=String(nickname||'Visitante').replace(/[<>\\\n\r]/g,'').trim().slice(0,16)||'Visitante';
+ let senderToken=localStorage.getItem('cmChatSenderToken');
+ if(!senderToken){senderToken=Math.random().toString(36).slice(2,9);localStorage.setItem('cmChatSenderToken',senderToken);}
+ const safeName=visibleName+'\u2063'+senderToken;
  if(!safeMessage&&!safeEmojis.length)return false;
- const {error}=await client.from('blog_comments').insert({name:'visitante',message:safeMessage,emojis:safeEmojis});
+ const {error}=await client.from('blog_comments').insert({name:safeName,message:safeMessage,emojis:safeEmojis});
  if(error){console.error('No se pudo enviar el comentario:',error);return false;}
+ await refreshComments();return true;
+};
+window.cmSubmitAdminReply=async(message,replyTo)=>{
+ if(!isAdmin||!client)return false;
+ const safeMessage=String(message||'').trim().slice(0,240),target=String(replyTo||'Visitante').replace(/[<>]/g,'').slice(0,24);
+ if(!safeMessage)return false;
+ // Store admin replies in the existing table, so no database migration is required.
+ const {error}=await client.from('blog_comments').insert({name:'Moni · respuesta a '+target,message:safeMessage,emojis:[]});
+ if(error){console.error('No se pudo enviar la respuesta:',error);return false;}
  await refreshComments();return true;
 };
 window.cmDeleteComment=async(id)=>{
