@@ -179,7 +179,9 @@ body[data-theme="dark"] .page[data-section="inicio"] .placeholder .home-banner-i
 /* Chat tipo burbujas con desplazamiento interno y borde arcoíris */
 .chat-messages{max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding:5px 7px 8px 4px;scrollbar-width:thin;scrollbar-color:#bd8cc9 transparent;border-radius:9px}
 .chat-messages{--chat-scroll-progress:0;max-height:290px;overflow-y:auto;overscroll-behavior:contain;padding:8px 9px 10px 6px;scrollbar-width:thin;scrollbar-color:#bd8cc9 transparent;border-radius:9px;display:flex;flex-direction:column;align-items:stretch}
-.chatmsg{--bubble-bg:#fff8ff;--rainbow-y:0px;position:relative;isolation:isolate;max-width:88%;width:fit-content;align-self:flex-start;padding:9px 11px!important;border:2px solid transparent!important;border-radius:14px 14px 14px 4px!important;background:linear-gradient(var(--bubble-bg),var(--bubble-bg)) padding-box,linear-gradient(to bottom,#ff3434 0%,#ff982e 12.5%,#ffe34b 25%,#45c96a 37.5%,#48d8e7 50%,#4385ff 62.5%,#9a58db 75%,#f07bbd 87.5%,#ff3434 100%) border-box!important;background-size:100% 100%,100% 360px!important;background-position:0 0,0 calc(-1 * var(--rainbow-y))!important;background-repeat:no-repeat,repeat-y!important;margin:8px 0!important;overflow-wrap:anywhere}
+.chatmsg{--bubble-bg:#fff8ff;--rainbow-y:0px;--rainbow-height:360px;position:relative;isolation:isolate;max-width:88%;width:fit-content;align-self:flex-start;padding:9px 11px!important;border:2px solid transparent!important;border-radius:14px 14px 14px 4px!important;background:var(--bubble-bg)!important;margin:8px 0!important;overflow-wrap:anywhere}
+.chatmsg::before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(to bottom,#ff3434 0%,#ff982e 12.5%,#ffe34b 25%,#45c96a 37.5%,#48d8e7 50%,#4385ff 62.5%,#9a58db 75%,#f07bbd 87.5%,#ff3434 100%);background-size:100% var(--rainbow-height);background-position:0 calc(-1 * var(--rainbow-y));background-repeat:no-repeat;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.chatmsg>*{position:relative;z-index:1}
 .chatmsg.chatmsg-admin{align-self:flex-end!important;margin-left:auto!important;margin-right:2px;border-radius:14px 14px 4px 14px!important}
 .chatmsg b{display:block;margin-bottom:3px}
 .chatmsg time{display:block;font-size:10px;opacity:.7;text-align:right;margin-top:5px}
@@ -192,7 +194,7 @@ body[data-theme="dark"] .page[data-section="inicio"] .placeholder .home-banner-i
 .chat-reply-form input{flex:1;min-width:120px;padding:6px;border:1px solid #c7b1d2;border-radius:5px}
 .chat-reply-form button,.chat-reply-trigger{font-size:11px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
 .chatmsg-admin .chat-reply-label{font-size:10px;opacity:.75;display:block;margin-bottom:3px}
-body[data-theme="dark"] .chatmsg{--bubble-bg:#211a29;color:#f4eaf7!important;background:linear-gradient(var(--bubble-bg),var(--bubble-bg)) padding-box,linear-gradient(to bottom,#ff3434 0%,#ff982e 12.5%,#ffe34b 25%,#45c96a 37.5%,#48d8e7 50%,#4385ff 62.5%,#9a58db 75%,#f07bbd 87.5%,#ff3434 100%) border-box!important;border-color:transparent!important;background-size:100% 100%,100% 360px!important;background-position:0 0,0 calc(-1 * var(--rainbow-y))!important;background-repeat:no-repeat,repeat-y!important}
+body[data-theme="dark"] .chatmsg{--bubble-bg:#211a29;background:var(--bubble-bg)!important;color:#f4eaf7!important;border-color:transparent!important}
 body[data-theme="dark"] .chat-messages{scrollbar-color:#80628e transparent}
 
 </style>
@@ -767,7 +769,7 @@ restore?.addEventListener('click',()=>{cat.hidden=false;restore.hidden=true;});
    host.scrollTop=host.scrollHeight;
  }
  const chatScroll=$('chat-messages');
- function updateChatRainbow(){if(!chatScroll)return;chatScroll.querySelectorAll('.chatmsg').forEach(bubble=>{bubble.style.setProperty('--rainbow-y',Math.max(0,bubble.offsetTop)+'px');});}
+ function updateChatRainbow(){if(!chatScroll)return;const hostRect=chatScroll.getBoundingClientRect();const rainbowHeight=Math.max(chatScroll.scrollHeight,360);chatScroll.querySelectorAll('.chatmsg').forEach(bubble=>{const rect=bubble.getBoundingClientRect();const y=Math.max(0,rect.top-hostRect.top+chatScroll.scrollTop);bubble.style.setProperty('--rainbow-y',y+'px');bubble.style.setProperty('--rainbow-height',rainbowHeight+'px');});}
  if(chatScroll){chatScroll.addEventListener('scroll',updateChatRainbow,{passive:true});new MutationObserver(updateChatRainbow).observe(chatScroll,{childList:true,subtree:true});window.addEventListener('resize',updateChatRainbow);updateChatRainbow();}
 
  // Calendar is derived from publication dates, so it always stays in sync with saved posts.
