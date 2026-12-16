@@ -265,9 +265,9 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
 <style id="cm-category-scroll-adjustment">
 /* Inicio queda libre; las demás categorías tienen una ventana más alta con scroll propio. */
 main.screen > .page.active:not([data-section="inicio"]) {
-  height: 620px;
-  max-height: calc(100vh - 190px);
-  min-height: 420px;
+  height: 760px;
+  max-height: calc(100vh - 150px);
+  min-height: 560px;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
@@ -283,9 +283,9 @@ main.screen > .page.active[data-section="inicio"] {
 }
 @media (max-width: 600px) {
   main.screen > .page.active:not([data-section="inicio"]) {
-    height: 560px;
-    max-height: calc(100vh - 175px);
-    min-height: 360px;
+    height: 680px;
+    max-height: calc(100vh - 140px);
+    min-height: 480px;
   }
 }
 </style>
