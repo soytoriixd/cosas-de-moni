@@ -1146,10 +1146,25 @@ async function uploadMedia(file,folder='posts'){
  if(!allowed.includes(file.type))throw new Error('Formato no permitido.');
  if(file.size>50*1024*1024)throw new Error('El archivo supera el límite de 50 MB.');
  const clean=String(file.name||'archivo').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-90)||'archivo';
- const path=folder+'/'+crypto.randomUUID()+'-'+clean;
- const {error}=await client.storage.from('blog-media').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
- if(error)throw error;
- const {data}=client.storage.from('blog-media').getPublicUrl(path);return data.publicUrl;
+ const safeFolder=String(folder||'posts').replace(/^\/+|\/+$/g,'').replace(/\.\./g,'').replace(/[^a-zA-Z0-9/_-]+/g,'-')||'posts';
+ const fileName=crypto.randomUUID()+'-'+clean;
+ const {data:authData,error:authError}=await client.functions.invoke('imagekit-auth',{body:{}});
+ if(authError)throw new Error('No se pudo obtener la autorización de ImageKit: '+authError.message);
+ if(!authData?.token||!authData?.signature||!authData?.expire||!authData?.publicKey)throw new Error('La función de ImageKit no devolvió los datos de autorización.');
+ const form=new FormData();
+ form.append('file',file);
+ form.append('fileName',fileName);
+ form.append('publicKey',authData.publicKey);
+ form.append('token',authData.token);
+ form.append('expire',String(authData.expire));
+ form.append('signature',authData.signature);
+ form.append('folder','/'+safeFolder);
+ const uploadResponse=await fetch('https://upload.imagekit.io/api/v1/files/upload',{method:'POST',body:form});
+ let uploadData={};
+ try{uploadData=await uploadResponse.json();}catch(_){throw new Error('ImageKit devolvió una respuesta no válida.');}
+ if(!uploadResponse.ok){console.error('ImageKit upload error:',uploadData);throw new Error(uploadData?.message||'ImageKit no pudo subir el archivo.');}
+ if(!uploadData?.url)throw new Error('ImageKit no devolvió la dirección del archivo.');
+ return uploadData.url;
 }
 window.cmUploadMedia=uploadMedia;
 async function removeBuiltInDemoComments(){
