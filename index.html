@@ -243,6 +243,11 @@ body[data-theme="dark"] .admin-window input[type="file"]{color:#f3eaf6!important
 .calendar span.calendar-clickable:focus-visible{outline:2px solid #ed4da9;outline-offset:2px}
 @keyframes calendar-post-pulse{0%,100%{box-shadow:0 0 0 0 #ed4da955}50%{box-shadow:0 0 0 5px #ed4da955}}
 .calendar-post-focus{outline:2px solid #ed4da9!important;animation:calendar-post-pulse 1s ease-in-out 2}
+
+/* Las categorias se desplazan dentro de su propia ventana */
+.screen{height:clamp(430px,calc(100vh - 280px),760px);min-height:430px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;}
+.screen:focus-within{scroll-behavior:smooth}
+@media(max-width:700px){.screen{height:clamp(400px,calc(100vh - 230px),680px);min-height:400px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -260,14 +265,14 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
 <nav id="nav"><button class="active" data-page="inicio"><img id="ic-inicio"/>Inicio</button><button data-page="diario"><img alt="" id="ic-diario"/>Diario</button><button data-page="galeria"><img id="ic-galeria"/>Galería</button><button data-page="recuerditos"><img id="ic-recuerditos"/>Recuerditos</button><button data-page="dibujitos"><img id="ic-dibujitos"/>Dibujitos</button><button data-page="gustos"><img id="ic-gustos"/>Mis gustos</button><button data-page="deseos"><img id="ic-deseos"/>Lista de deseos</button></nav>
 <div class="layout"><aside class="side"><section class="window"><div class="title"><img id="music-icon"/>Reproductor</div><div class="body"><p style="text-align:center">now playing</p><p id="song" style="text-align:center">No hay canciones añadidas</p><audio id="music-audio" preload="none"></audio><div class="spotify-embed-wrap" hidden="" id="spotify-embed-wrap"><iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" frameborder="0" height="152" id="spotify-embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="" title="Reproductor de Spotify" width="100%"></iframe></div><div class="spotify-embed-wrap" hidden="" id="soundcloud-embed-wrap"><iframe allow="autoplay" frameborder="0" height="166" id="soundcloud-embed" loading="lazy" src="" title="Reproductor de SoundCloud" width="100%"></iframe></div><div class="player-controls"><button aria-label="Canción anterior" id="prev-track" title="Anterior" type="button">|◀</button><button aria-label="Reproducir o pausar" id="toggle-play" title="Reproducir o pausar" type="button">▶</button><button aria-label="Canción siguiente" id="next-track" title="Siguiente" type="button">▶|</button><button aria-label="Silenciar audio" aria-pressed="false" id="volume-toggle" title="Silenciar" type="button">🔊</button></div><input aria-label="Posición de la canción" id="music-seek" max="100" min="0" step="1" type="range" value="0"/><div class="player-time"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div><label class="spotify-volume" hidden="" id="spotify-volume-row">Volumen <input aria-label="Volumen" id="spotify-volume" max="100" min="0" type="range" value="70"/></label><p class="tiny" id="music-help">Cuando agreguemos tus canciones, podrás reproducirlas aquí.</p><div class="queue-box"><p class="queue-heading">A continuación</p><ol class="music-queue" id="music-queue"><li class="queue-empty">Todavía no hay canciones en la cola.</li></ol></div></div></section>
 <section class="window"><div class="title"><img id="calendar-icon"/>Calendario</div><div class="body"><p id="mini-calendar-title" style="text-align:center;margin:2px 0 8px;font-weight:bold"></p><div class="calendar" id="mini-calendar-grid"></div></div></section></aside>
-<main class="screen"><section class="page active" data-section="inicio"><h2><img id="heading-inicio"/>Inicio</h2><div class="placeholder">Aquí irá tu banner</div><div class="post"><b>holi, soy yo</b><p>Este es mi espacio personal. Aquí voy guardando mis cositas, dibujos y pensamientos.</p></div><div class="post"><b>estado actual</b><p>escribiendo algo...</p></div></section>
+<main class="screen"><section class="page active" data-section="inicio"><h2><img id="heading-inicio"/>Inicio</h2><div class="placeholder">Aquí irá tu banner</div><div class="post"><b>holi, soy yo</b><p></p></div><div class="post"><b>estado actual</b><p></p></div></section>
 <section class="page" data-section="diario"><h2><img alt="" id="heading-diario"/>Diario</h2></section>
 <section class="page" data-section="galeria"><h2><img id="heading-galeria"/>Galería</h2></section>
 <section class="page" data-section="recuerditos"><h2><img id="heading-recuerditos"/>Recuerditos</h2><p>Las publicaciones fijadas aparecen aquí.</p><div class="post">Todavía no hay publicaciones fijadas.</div></section>
 <section class="page" data-section="dibujitos"><h2><img id="heading-dibujitos"/>Dibujitos</h2></section>
 <section class="page" data-section="gustos"><h2><img id="heading-gustos"/>Mis gustos</h2><div class="post">Favoritos y obsesiones actuales.</div></section>
 <section class="page" data-section="deseos"><h2><img id="heading-deseos"/>Lista de deseos</h2><div class="post">Las cositas que me gustaría conseguir.</div></section></main>
-<aside class="side"><section class="window"><div class="title"><img id="note-icon"/>Notita</div><div class="body"><p>Un mensajito que siempre estará aquí.</p></div></section>
+<aside class="side"><section class="window"><div class="title"><img id="note-icon"/>Notita</div><div class="body"><p hidden=""></p></div></section>
 <section class="window"><div class="title"><img id="chat-icon"/>Chat</div><div class="body"><div aria-live="polite" class="chat-messages" id="chat-messages"></div><p class="tiny">Mensajes y respuestas de visitantes.</p><div class="chatinput chatinput-stack"><input aria-label="Tu apodo" id="chat-nickname" maxlength="24" placeholder="tu apodo"/><div class="chatinput"><input id="chat-draft" maxlength="240" placeholder="escribe un mensaje..."/><button id="chat-send" title="Enviar"><img alt="Enviar" id="send-icon"/></button></div></div><p aria-live="polite" class="tiny" hidden="" id="chat-status"></p><div class="emoji-toggle-row"><button class="emoji-toggle" id="emoji-toggle" type="button">añadir emoji</button></div><div aria-label="Emojis de gatitos" class="emoji-picker" hidden="" id="emoji-picker"></div></div></section>
 <section class="window catwindow" id="cat"><div class="title" id="catbar"><img alt="" id="pet-icon"/> <span class="cat-title-text">Morita</span><div aria-label="Controles de ventana" class="window-controls"><button aria-label="Minimizar" class="window-control" id="cat-minimize" title="Minimizar" type="button">−</button><button aria-label="Maximizar" class="window-control" id="cat-maximize" title="Maximizar" type="button">□</button><button aria-label="Cerrar" class="window-control close" id="cat-close" title="Cerrar" type="button">×</button></div></div><div class="body"><img alt="Morita, gatita virtual" class="catpic" id="catpic"/><p id="catstatus" style="text-align:center">hola soy morita, acariciame</p></div></section><button class="cat-restore" hidden="" id="cat-restore" type="button">🐾 Mostrar a Morita</button></aside></div>
 <section aria-label="Panel de administración" class="admin-overlay" hidden="" id="admin-panel">
@@ -405,7 +410,7 @@ function soundcloudUrl(raw){try{const u=new URL(raw);if(!['soundcloud.com','www.
 function clearExternalPlayers(){spotifyEmbed.src='';soundcloudEmbed.src='';spotifyWrap.hidden=true;soundcloudWrap.hidden=true;}
 function setExternalPlayer(provider,info){externalPlayerMode=provider;clearExternalPlayers();const external=!!provider;document.querySelector('.layout').classList.toggle('spotify-player-wide',provider==='spotify');playerControls.hidden=external;seek.hidden=external;musicTime.hidden=external;volumeRow.hidden=external;audio.pause();audio.removeAttribute('src');audio.load();if(provider==='spotify'&&info){spotifyWrap.hidden=false;spotifyEmbed.height='152';spotifyEmbed.src='https://open.spotify.com/embed/'+encodeURIComponent(info.type)+'/'+encodeURIComponent(info.id)+'?utm_source=generator&theme='+(document.body.dataset.theme==='dark'?'0':'1');}else if(provider==='soundcloud'&&info){soundcloudWrap.hidden=false;soundcloudEmbed.height='166';soundcloudEmbed.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(info)+'&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';}else{externalPlayerMode=null;playBtn.disabled=false;seek.disabled=false;}}
 function saveTracks(){localStorage.setItem(TRACK_KEY,JSON.stringify(tracks));}
-function renderQueue(){const list=document.getElementById('music-queue');list.replaceChildren();if(!tracks.length){const li=document.createElement('li');li.className='queue-empty';li.textContent='Todavía no hay canciones añadidas.';list.appendChild(li);playBtn.disabled=prevBtn.disabled=nextBtn.disabled=true;seek.disabled=true;setExternalPlayer(null,null);document.getElementById('song').textContent='No hay canciones añadidas';document.getElementById('music-help').textContent='Agrega canciones desde el panel de administración.';return;}const currentInfo=spotifyEmbedInfo(tracks[trackIndex]?.src||'');const currentSoundCloud=soundcloudUrl(tracks[trackIndex]?.src||'');prevBtn.disabled=nextBtn.disabled=false;playBtn.disabled=false;seek.disabled=false;document.getElementById('music-help').textContent=(currentInfo||currentSoundCloud)?'Usa los controles del reproductor integrado.':'Puedes elegir una canción de la lista o usar los controles.';if(tracks.length===1){const li=document.createElement('li');li.className='queue-empty';li.textContent='No hay más canciones en la cola.';list.appendChild(li);return;}for(let n=1;n<tracks.length;n++){const i=(trackIndex+n)%tracks.length,li=document.createElement('li'),btn=document.createElement('button');btn.type='button';btn.textContent=(n===1?'♫ ':'')+tracks[i].title;btn.addEventListener('click',()=>loadTrack(i,true));li.appendChild(btn);list.appendChild(li);}}
+function renderQueue(){const list=document.getElementById('music-queue');list.replaceChildren();if(!tracks.length){const li=document.createElement('li');li.className='queue-empty';li.textContent='Todavía no hay canciones añadidas.';list.appendChild(li);playBtn.disabled=prevBtn.disabled=nextBtn.disabled=true;seek.disabled=true;setExternalPlayer(null,null);document.getElementById('song').textContent='No hay canciones añadidas';document.getElementById('music-help').textContent='';return;}const currentInfo=spotifyEmbedInfo(tracks[trackIndex]?.src||'');const currentSoundCloud=soundcloudUrl(tracks[trackIndex]?.src||'');prevBtn.disabled=nextBtn.disabled=false;playBtn.disabled=false;seek.disabled=false;document.getElementById('music-help').textContent=(currentInfo||currentSoundCloud)?'Usa los controles del reproductor integrado.':'Puedes elegir una canción de la lista o usar los controles.';if(tracks.length===1){const li=document.createElement('li');li.className='queue-empty';li.textContent='No hay más canciones en la cola.';list.appendChild(li);return;}for(let n=1;n<tracks.length;n++){const i=(trackIndex+n)%tracks.length,li=document.createElement('li'),btn=document.createElement('button');btn.type='button';btn.textContent=(n===1?'♫ ':'')+tracks[i].title;btn.addEventListener('click',()=>loadTrack(i,true));li.appendChild(btn);list.appendChild(li);}}
 function loadTrack(i,autoplay=false){if(!tracks.length){renderQueue();return;}trackIndex=(i+tracks.length)%tracks.length;const track=tracks[trackIndex],spotify=spotifyEmbedInfo(track.src),soundcloud=soundcloudUrl(track.src);audio.pause();document.getElementById('song').textContent=track.title;document.getElementById('music-current').textContent='0:00';document.getElementById('music-duration').textContent='0:00';seek.value=0;if(spotify){setExternalPlayer('spotify',spotify);}else if(soundcloud){setExternalPlayer('soundcloud',soundcloud);}else{setExternalPlayer(null,null);audio.src=track.src;playBtn.disabled=false;seek.disabled=false;if(autoplay)audio.play().catch(()=>{document.getElementById('music-help').textContent='No se pudo reproducir este archivo de audio. Comprueba que el enlace sea directo y público.';});}renderQueue();}
 playBtn.addEventListener('click',()=>{if(externalPlayerMode)return;if(!audio.src)return;if(audio.paused)audio.play().catch(()=>{document.getElementById('music-help').textContent='No se pudo reproducir este archivo. Comprueba el enlace de audio.';});else audio.pause();});
 prevBtn.addEventListener('click',()=>loadTrack(trackIndex-1,true));nextBtn.addEventListener('click',()=>loadTrack(trackIndex+1,true));
@@ -461,7 +466,7 @@ document.getElementById('admin-song-form').addEventListener('submit',async e=>{
   if(!allowedTypes.includes(file.type)&&!allowedExts.includes(ext)){if(status)status.textContent='Formato no compatible. Usa MP3, OGG, WAV, M4A, AAC o WEBM.';return;}
   if(file.size>50*1024*1024){if(status)status.textContent='El audio supera el límite de 50 MB.';return;}
   try{if(status)status.textContent='Subiendo audio…';src=await window.cmUploadMedia(file,'music');if(!src)throw new Error('No se recibió el enlace del archivo.');if(status)status.textContent='Audio subido correctamente ♡';}
-  catch(error){console.error('Error real al subir audio:',error);if(status)status.textContent='Error al subir: '+(error?.message||String(error));return;}
+  catch(error){console.error(error);if(status)status.textContent='No se pudo subir el audio. Comprueba tu sesión y los permisos de almacenamiento.';return;}
  }
  try{const parsed=new URL(src);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}
  catch(error){if(status)status.textContent='Escribe un enlace válido que comience con https://';return;}
@@ -652,8 +657,8 @@ window.addEventListener('cm-content-restored',()=>{
 (()=>{
  const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)??JSON.stringify(d))}catch{return d}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
  const keys={home:'cmHomeV1',note:'cmNoteV1',tastes:'cmTastesV1',wishes:'cmWishesV1',comments:'cmCommentsV1'};
- let home=read(keys.home,{description:'Este es mi espacio personal. Aquí voy guardando mis cositas, dibujos y pensamientos.',status:'escribiendo algo...',banner:''});
- let note=read(keys.note,'Un mensajito que siempre estará aquí.');
+ let home=read(keys.home,{description:'',status:'',banner:''});
+ let note=read(keys.note,'');
  let tastes=read(keys.tastes,[]), wishes=read(keys.wishes,[]);
  let comments=read(keys.comments,[]);
  const admin=$('admin-panel');
@@ -723,8 +728,8 @@ window.addEventListener('cm-content-restored',()=>{
        banner.textContent='Aquí irá tu banner';
      }
    }
-   const cards=page.querySelectorAll('.post');if(cards[0]){cards[0].querySelector('p').textContent=home.description;cards[0].querySelector('b').textContent='holi, soy yo ♡'}
-   if(cards[1])cards[1].querySelector('p').textContent=home.status;
+   const cards=page.querySelectorAll('.post');if(cards[0]){cards[0].querySelector('p').textContent=home.description||'';cards[0].querySelector('b').textContent='holi, soy yo ♡';cards[0].hidden=!String(home.description||'').trim()}
+   if(cards[1]){cards[1].querySelector('p').textContent=home.status||'';cards[1].hidden=!String(home.status||'').trim()}
  }
  $('home-description').value=home.description;$('home-status').value=home.status;$('home-banner').value=home.banner;
  // Refresh the banner from saved content whenever the appearance changes.
@@ -757,7 +762,7 @@ window.addEventListener('cm-content-restored',()=>{
  // Editable note.
  const noteBody=document.querySelector('.layout > .side:last-child > .window:first-child .body');
  const noteText=noteBody?.querySelector('p');
- if(noteText){noteText.textContent=note;$('note-message').value=note}
+ if(noteText){noteText.textContent=note||'';noteText.hidden=!String(note||'').trim();$('note-message').value=note||''}
  $('note-edit-form').addEventListener('submit',e=>{e.preventDefault();note=$('note-message').value.trim();save(keys.note,note);if(noteText)noteText.textContent=note});
  // Taste mini-sections: load the latest saved list before editing and confirm the remote save.
  let editingTasteIndex=null;
@@ -893,11 +898,11 @@ window.addEventListener('cm-content-restored',()=>{
  window.addEventListener('cm-posts-updated',()=>{const arr=read('cosasDeMoniPostsV1',[]);window.cmPosts=arr;paintPinned();renderCalendar();renderMiniCalendar()});
 
  window.addEventListener('cm-content-restored',()=>{
-   home=read(keys.home,{description:'Este es mi espacio personal. Aquí voy guardando mis cositas, dibujos y pensamientos.',status:'escribiendo algo...',banner:''});
-   note=read(keys.note,'Un mensajito que siempre estará aquí.');
+   home=read(keys.home,{description:'',status:'',banner:''});
+   note=read(keys.note,'');
    tastes=read(keys.tastes,[]);wishes=read(keys.wishes,[]);
    $('home-description').value=home.description||'';$('home-status').value=home.status||'';$('home-banner').value=home.banner||'';
-   if(noteText){noteText.textContent=note;$('note-message').value=note;}
+   if(noteText){noteText.textContent=note||'';noteText.hidden=!String(note||'').trim();$('note-message').value=note||'';}
    renderTastes();paintTastes();renderWishes();paintWishes();paintHome();
    window.renderAdminLists?.();decoratePostList();
    renderCalendar();renderMiniCalendar();
@@ -1066,7 +1071,7 @@ const originalGet=Storage.prototype.getItem;
 const baseSaveContent=window.cmSaveContent;
 window.cmSaveContent=async(key,value)=>{const before=readHistoryValue(key);const result=await baseSaveContent(key,value);recordHistory(key,before,value);return result;};
 function updateHistoryButtons(){const undo=document.getElementById('admin-undo'),redo=document.getElementById('admin-redo');if(undo)undo.disabled=!isAdmin||undoStack.length===0;if(redo)redo.disabled=!isAdmin||redoStack.length===0;}
-function historyFallback(key){if(key==='cosasDeMoniPostsV1'||key==='cosasDeMoniTracksV1'||key==='cmTastesV1'||key==='cmWishesV1')return [];if(key==='cmHomeV1')return {description:'Este es mi espacio personal. Aquí voy guardando mis cositas, dibujos y pensamientos.',status:'escribiendo algo...',banner:''};if(key==='cmNoteV1')return 'Un mensajito que siempre estará aquí.';if(key==='cosasDeMoniSiteBackgroundV2')return {kind:'none',src:''};return null;}
+function historyFallback(key){if(key==='cosasDeMoniPostsV1'||key==='cosasDeMoniTracksV1'||key==='cmTastesV1'||key==='cmWishesV1')return [];if(key==='cmHomeV1')return {description:'',status:'',banner:''};if(key==='cmNoteV1')return '';if(key==='cosasDeMoniSiteBackgroundV2')return {kind:'none',src:''};return null;}
 async function restoreDeletedComment(row){
  if(!isAdmin||!client||!row)return false;
  const payload={id:row.id,name:row.name,message:row.message,emojis:Array.isArray(row.emojis)?row.emojis:[],created_at:row.created_at};
@@ -1129,7 +1134,7 @@ async function migrateLocalContent(){
    const raw=localStorage.getItem(localKey);let value;
    if(raw!==null)value=parseValue(raw);
    else if(remoteKey==='background')continue;
-   else value=remoteKey==='posts'||remoteKey==='music'||remoteKey==='tastes'||remoteKey==='wishes'||remoteKey==='calendar'?[]:remoteKey==='note'?'Un mensajito que siempre estará aquí.':remoteKey==='home'?{description:'Este es mi espacio personal. Aquí voy guardando mis cositas, dibujos y pensamientos.',status:'escribiendo algo...',banner:''}:remoteKey==='background'?{kind:'none',src:''}:null;
+   else value=remoteKey==='posts'||remoteKey==='music'||remoteKey==='tastes'||remoteKey==='wishes'||remoteKey==='calendar'?[]:remoteKey==='note'?'':remoteKey==='home'?{description:'',status:'',banner:''}:remoteKey==='background'?{kind:'none',src:''}:null;
    const {error:saveError}=await client.from('blog_content').upsert({content_key:remoteKey,content_value:value},{onConflict:'content_key'});if(saveError)throw saveError;
  }
  const {data:marker}=await client.from('blog_content').select('content_key').eq('content_key','comments_migrated').maybeSingle();
