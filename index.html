@@ -461,7 +461,7 @@ document.getElementById('admin-song-form').addEventListener('submit',async e=>{
   if(!allowedTypes.includes(file.type)&&!allowedExts.includes(ext)){if(status)status.textContent='Formato no compatible. Usa MP3, OGG, WAV, M4A, AAC o WEBM.';return;}
   if(file.size>50*1024*1024){if(status)status.textContent='El audio supera el límite de 50 MB.';return;}
   try{if(status)status.textContent='Subiendo audio…';src=await window.cmUploadMedia(file,'music');if(!src)throw new Error('No se recibió el enlace del archivo.');if(status)status.textContent='Audio subido correctamente ♡';}
-  catch(error){console.error(error);if(status)status.textContent='No se pudo subir el audio. Comprueba tu sesión y los permisos de almacenamiento.';return;}
+  catch(error){console.error('Error real al subir audio:',error);if(status)status.textContent='Error al subir: '+(error?.message||String(error));return;}
  }
  try{const parsed=new URL(src);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}
  catch(error){if(status)status.textContent='Escribe un enlace válido que comience con https://';return;}
