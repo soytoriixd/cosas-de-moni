@@ -268,7 +268,7 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
 <section class="page" data-section="gustos"><h2><img id="heading-gustos"/>Mis gustos</h2><div class="post">Favoritos y obsesiones actuales.</div></section>
 <section class="page" data-section="deseos"><h2><img id="heading-deseos"/>Lista de deseos</h2><div class="post">Las cositas que me gustaría conseguir.</div></section></main>
 <aside class="side"><section class="window"><div class="title"><img id="note-icon"/>Notita</div><div class="body"><p>Un mensajito que siempre estará aquí.</p></div></section>
-<section class="window"><div class="title"><img id="chat-icon"/>Chat</div><div class="body"><div aria-live="polite" class="chat-messages" id="chat-messages"><div class="chatmsg"><b>visitante</b><br/>holiii, qué lindo blog<div class="reactions" id="r1"></div></div><div class="chatmsg chatmsg-admin"><b>moni</b><br/>gracias por pasar<div class="reactions" id="r2"></div></div></div><p class="tiny">Mensajes y respuestas de visitantes.</p><div class="chatinput chatinput-stack"><input aria-label="Tu apodo" id="chat-nickname" maxlength="24" placeholder="tu apodo"/><div class="chatinput"><input id="chat-draft" maxlength="240" placeholder="escribe un mensaje..."/><button id="chat-send" title="Enviar"><img alt="Enviar" id="send-icon"/></button></div></div><p aria-live="polite" class="tiny" hidden="" id="chat-status"></p><div class="emoji-toggle-row"><button class="emoji-toggle" id="emoji-toggle" type="button">añadir emoji</button></div><div aria-label="Emojis de gatitos" class="emoji-picker" hidden="" id="emoji-picker"></div></div></section>
+<section class="window"><div class="title"><img id="chat-icon"/>Chat</div><div class="body"><div aria-live="polite" class="chat-messages" id="chat-messages"></div><p class="tiny">Mensajes y respuestas de visitantes.</p><div class="chatinput chatinput-stack"><input aria-label="Tu apodo" id="chat-nickname" maxlength="24" placeholder="tu apodo"/><div class="chatinput"><input id="chat-draft" maxlength="240" placeholder="escribe un mensaje..."/><button id="chat-send" title="Enviar"><img alt="Enviar" id="send-icon"/></button></div></div><p aria-live="polite" class="tiny" hidden="" id="chat-status"></p><div class="emoji-toggle-row"><button class="emoji-toggle" id="emoji-toggle" type="button">añadir emoji</button></div><div aria-label="Emojis de gatitos" class="emoji-picker" hidden="" id="emoji-picker"></div></div></section>
 <section class="window catwindow" id="cat"><div class="title" id="catbar"><img alt="" id="pet-icon"/> <span class="cat-title-text">Morita</span><div aria-label="Controles de ventana" class="window-controls"><button aria-label="Minimizar" class="window-control" id="cat-minimize" title="Minimizar" type="button">−</button><button aria-label="Maximizar" class="window-control" id="cat-maximize" title="Maximizar" type="button">□</button><button aria-label="Cerrar" class="window-control close" id="cat-close" title="Cerrar" type="button">×</button></div></div><div class="body"><img alt="Morita, gatita virtual" class="catpic" id="catpic"/><p id="catstatus" style="text-align:center">hola soy morita, acariciame</p></div></section><button class="cat-restore" hidden="" id="cat-restore" type="button">🐾 Mostrar a Morita</button></aside></div>
 <section aria-label="Panel de administración" class="admin-overlay" hidden="" id="admin-panel">
 <div class="admin-window window">
@@ -655,7 +655,7 @@ window.addEventListener('cm-content-restored',()=>{
  let home=read(keys.home,{description:'Este es mi espacio personal. Aquí voy guardando mis cositas, dibujos y pensamientos.',status:'escribiendo algo...',banner:''});
  let note=read(keys.note,'Un mensajito que siempre estará aquí.');
  let tastes=read(keys.tastes,[]), wishes=read(keys.wishes,[]);
- let comments=read(keys.comments,[{id:'c1',name:'visitante',text:'holiii, qué lindo blog'},{id:'c2',name:'moni',text:'gracias por pasar'}]);
+ let comments=read(keys.comments,[]);
  const admin=$('admin-panel');
  // Make the category selector the first navigation step in the administration panel.
  const jump=$('admin-category-jump');
@@ -995,7 +995,7 @@ function makeAuthUI(){
      if(error)throw error;
      const allowed=await checkAdmin(data.session);
      if(!allowed){await client.auth.signOut();throw new Error('Esta cuenta no está autorizada para administrar este blog.');}
-     await migrateLocalContent();await refreshComments();window.dispatchEvent(new Event('cm-admin-ready'));
+     await migrateLocalContent();await removeBuiltInDemoComments();await refreshComments();window.dispatchEvent(new Event('cm-admin-ready'));
      box.hidden=true;body.hidden=false;logout.hidden=false;document.getElementById('admin-open')?.focus();
      if(window.renderAdminLists)window.renderAdminLists();
    }catch(err){status(err.message||'No se pudo iniciar sesión. Revisa tus datos.');}
@@ -1134,7 +1134,7 @@ async function migrateLocalContent(){
  }
  const {data:marker}=await client.from('blog_content').select('content_key').eq('content_key','comments_migrated').maybeSingle();
  if(!marker){
-   let old=[];try{old=JSON.parse(localStorage.getItem('cmCommentsV1')||JSON.stringify([{id:'c1',name:'visitante',text:'holiii, qué lindo blog'},{id:'c2',name:'moni',text:'gracias por pasar'}]))}catch{}
+   let old=[];try{old=JSON.parse(localStorage.getItem('cmCommentsV1')||'[]')}catch{}
    if(Array.isArray(old)&&old.length){const {data:existingComments,error:readCommentsError}=await client.from('blog_comments').select('id').limit(1);if(readCommentsError)throw readCommentsError;if(!existingComments?.length){const rows=old.map(c=>({id:String(c.id||crypto.randomUUID()),name:String(c.name||'visitante').slice(0,40),message:String(c.text||'').slice(0,240),emojis:Array.isArray(c.emojis)?c.emojis.slice(0,8):[]}));const {error:commentError}=await client.from('blog_comments').insert(rows);if(commentError)throw commentError;}}
    const {error:markError}=await client.from('blog_content').upsert({content_key:'comments_migrated',content_value:true},{onConflict:'content_key'});if(markError)throw markError;
  }
@@ -1152,6 +1152,15 @@ async function uploadMedia(file,folder='posts'){
  const {data}=client.storage.from('blog-media').getPublicUrl(path);return data.publicUrl;
 }
 window.cmUploadMedia=uploadMedia;
+async function removeBuiltInDemoComments(){
+ if(!client||!isAdmin)return;
+ // Remove only the exact starter examples shipped with the original page.
+ const demos=[['visitante','holiii, qué lindo blog'],['moni','gracias por pasar']];
+ for(const [name,message] of demos){
+   const {error}=await client.from('blog_comments').delete().eq('name',name).eq('message',message);
+   if(error)console.warn('No se pudo limpiar un comentario de ejemplo:',error.message);
+ }
+}
 async function refreshComments(){
  if(!client)return [];
  const {data,error}=await client.from('blog_comments').select('id,name,message,emojis,created_at').order('created_at',{ascending:true});
