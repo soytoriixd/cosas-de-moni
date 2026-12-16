@@ -248,6 +248,8 @@ body[data-theme="dark"] .admin-window input[type="file"]{color:#f3eaf6!important
 .screen{height:clamp(430px,calc(100vh - 280px),760px);min-height:430px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;}
 .screen:focus-within{scroll-behavior:smooth}
 @media(max-width:700px){.screen{height:clamp(400px,calc(100vh - 230px),680px);min-height:400px}}
+
+.post-format-toolbar{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0}.post-format-toolbar button{border:1px solid #c7b1d2;background:#fffaff;color:var(--ink);border-radius:5px;padding:5px 9px;min-width:29px;cursor:pointer;font:12px Tahoma,Verdana,sans-serif}.post-format-toolbar button:hover{background:#eee0f2}.post-format-help{font-size:10px;font-weight:normal;color:#806b87;line-height:1.5}.admin-form textarea#admin-post-text{white-space:pre-wrap;min-height:130px;line-height:1.5}.post p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.post-spoiler{background:#5d4a63;color:#5d4a63;border-radius:3px;padding:0 3px;cursor:pointer;transition:color .15s}.post-spoiler.revealed{color:#fff;background:#8b6a96}.post code{background:#f0e8f3;border-radius:3px;padding:1px 4px;font-family:monospace}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -329,6 +331,22 @@ main.screen > .page.active[data-section="inicio"] {
   overflow: visible !important;
 }
 </style>
+
+<style id="post-format-light-dark-fix">
+/* Formato de publicaciones compatible con ambos temas */
+.post-format-toolbar button{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.post-format-toolbar button:hover{background:var(--bar)!important;color:var(--ink)!important}
+.post-format-help{color:var(--ink)!important;opacity:.78}
+.post code{background:var(--bar)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.post-spoiler{background:#5d4a63!important;color:#5d4a63!important;border-radius:3px;padding:0 3px;cursor:pointer}
+.post-spoiler.revealed{background:#8b6a96!important;color:#fff!important}
+body[data-theme="dark"] .post-format-toolbar button{background:#28212f!important;color:#eee3f3!important;border-color:#80628e!important}
+body[data-theme="dark"] .post-format-toolbar button:hover{background:#493451!important;color:#fff!important}
+body[data-theme="dark"] .post-format-help{color:#d9c9e2!important;opacity:1}
+body[data-theme="dark"] .post code{background:#392d43!important;color:#f0e5f5!important;border-color:#80628e}
+body[data-theme="dark"] .post-spoiler{background:#c39acb!important;color:#c39acb!important}
+body[data-theme="dark"] .post-spoiler.revealed{background:#80628e!important;color:#fff!important}
+</style>
 </head><body><main class="desktop"><header class="header"><h1>cosas de moni</h1><p>ola soy monita · bienvenid@</p><div aria-label="Cambiar apariencia" class="theme-switch"><span>apariencia:</span><button data-theme-choice="light" id="theme-light" type="button">☀ claro</button><button data-theme-choice="dark" id="theme-dark" type="button">☾ oscuro</button></div></header>
 <nav id="nav"><button class="active" data-page="inicio"><img id="ic-inicio"/>Inicio</button><button data-page="diario"><img alt="" id="ic-diario"/>Diario</button><button data-page="galeria"><img id="ic-galeria"/>Galería</button><button data-page="recuerditos"><img id="ic-recuerditos"/>Recuerditos</button><button data-page="dibujitos"><img id="ic-dibujitos"/>Dibujitos</button><button data-page="gustos"><img id="ic-gustos"/>Mis gustos</button><button data-page="deseos"><img id="ic-deseos"/>Lista de deseos</button></nav>
 <div class="layout"><aside class="side"><section class="window"><div class="title"><img id="music-icon"/>Reproductor</div><div class="body"><p style="text-align:center">now playing</p><p id="song" style="text-align:center">No hay canciones añadidas</p><audio id="music-audio" preload="none"></audio><div class="spotify-embed-wrap" hidden="" id="spotify-embed-wrap"><iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" frameborder="0" height="152" id="spotify-embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="" title="Reproductor de Spotify" width="100%"></iframe></div><div class="spotify-embed-wrap" hidden="" id="soundcloud-embed-wrap"><iframe allow="autoplay" frameborder="0" height="166" id="soundcloud-embed" loading="lazy" src="" title="Reproductor de SoundCloud" width="100%"></iframe></div><div class="player-controls"><button aria-label="Canción anterior" id="prev-track" title="Anterior" type="button">|◀</button><button aria-label="Reproducir o pausar" id="toggle-play" title="Reproducir o pausar" type="button">▶</button><button aria-label="Canción siguiente" id="next-track" title="Siguiente" type="button">▶|</button><button aria-label="Silenciar audio" aria-pressed="false" id="volume-toggle" title="Silenciar" type="button">🔊</button></div><input aria-label="Posición de la canción" id="music-seek" max="100" min="0" step="1" type="range" value="0"/><div class="player-time"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div><label class="spotify-volume" hidden="" id="spotify-volume-row">Volumen <input aria-label="Volumen" id="spotify-volume" max="100" min="0" type="range" value="70"/></label><p class="tiny" id="music-help">Cuando agreguemos tus canciones, podrás reproducirlas aquí.</p><div class="queue-box"><p class="queue-heading">A continuación</p><ol class="music-queue" id="music-queue"><li class="queue-empty">Todavía no hay canciones en la cola.</li></ol></div></div></section>
@@ -362,7 +380,14 @@ main.screen > .page.active[data-section="inicio"] {
 <label>Sección<select id="admin-section"><option value="inicio">Inicio</option><option value="diario">Diario</option><option value="galeria">Galería</option><option value="dibujitos">Dibujitos</option><option value="gustos">Mis gustos</option><option value="deseos">Lista de deseos</option></select></label>
 <label>Título<input id="admin-post-title" maxlength="70" placeholder="por ejemplo: un día bonito" required=""/></label>
 <label>Fecha de publicación<input id="admin-post-date" required="" type="date"/></label>
-<label>Texto<textarea id="admin-post-text" maxlength="1200" placeholder="escribe lo que quieras compartir..." rows="3"></textarea></label>
+<label>Texto<div class="post-format-toolbar" aria-label="Formato del texto">
+<button type="button" data-wrap="**" title="Negrita"><b>B</b></button>
+<button type="button" data-wrap="*" title="Cursiva"><i>I</i></button>
+<button type="button" data-wrap="__" title="Subrayado"><u>U</u></button>
+<button type="button" data-wrap="~~" title="Tachado"><s>S</s></button>
+<button type="button" data-wrap="||" title="Spoiler">Spoiler</button>
+<button type="button" data-wrap="`" title="Código">&lt;/&gt;</button>
+</div><textarea id="admin-post-text" maxlength="1200" placeholder="escribe lo que quieras compartir..." rows="6"></textarea><small class="post-format-help">Puedes dejar líneas en blanco. Selecciona una palabra y pulsa un formato, o escribe: **negrita**, *cursiva*, __subrayado__, ~~tachado~~, ||spoiler||.</small></label>
 <label>Enlace de imagen o video (opcional)<input id="admin-post-media" placeholder="https://..." type="url"/></label>
 <label>O sube una imagen o video<input accept="image/gif,image/png,image/jpeg,image/webp,video/mp4,video/webm,video/ogg" id="admin-post-file" type="file"/></label><p aria-live="polite" class="tiny" id="admin-post-upload-status"></p>
 <label class="checkline"><input id="admin-post-pin" type="checkbox"/> Fijar en Recuerditos</label>
@@ -498,10 +523,23 @@ document.getElementById('admin-close').addEventListener('click',()=>adminPanel.h
 adminPanel.addEventListener('click',e=>{if(e.target===adminPanel)adminPanel.hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!adminPanel.hidden)adminPanel.hidden=true;});
 document.querySelectorAll('[data-admin-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('[data-admin-page]').forEach(x=>{const active=x.dataset.adminPage===btn.dataset.adminTab;x.classList.toggle('active',active);x.hidden=!active;});}));
+document.querySelectorAll('.post-format-toolbar [data-wrap]').forEach(button=>button.addEventListener('click',()=>{
+ const area=document.getElementById('admin-post-text');if(!area)return;const marker=button.dataset.wrap,start=area.selectionStart,end=area.selectionEnd,value=area.value,selected=value.slice(start,end);const insertion=marker+selected+marker;area.setRangeText(insertion,start,end,'select');area.focus();
+}));
+function formatPostText(value){
+ let safe=String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');
+ safe=safe.replace(/\*\*(.+?)\*\*/gs,'<strong>$1</strong>')
+  .replace(/__(.+?)__/gs,'<u>$1</u>')
+  .replace(/~~(.+?)~~/gs,'<del>$1</del>')
+  .replace(/\|\|(.+?)\|\|/gs,'<span class="post-spoiler" title="Pulsa para revelar">$1</span>')
+  .replace(/\*(?!\s)(.+?)(?<!\s)\*/gs,'<em>$1</em>')
+  .replace(/`([^`]+)`/g,'<code>$1</code>');
+ return safe;
+}
 function createPostCard(post){
  const card=document.createElement('article');card.className='post';card.dataset.postId=post.id;
  const heading=document.createElement('b');heading.textContent=post.title||'';card.appendChild(heading);
- if(post.body){const paragraph=document.createElement('p');paragraph.textContent=post.body;card.appendChild(paragraph);}
+ if(post.body){const paragraph=document.createElement('p');paragraph.innerHTML=formatPostText(post.body);paragraph.querySelectorAll('.post-spoiler').forEach(spoiler=>spoiler.addEventListener('click',()=>spoiler.classList.toggle('revealed')));card.appendChild(paragraph);}
  if(post.media){if(/\.(mp4|webm|ogg)(?:$|[?#])/i.test(post.media)){const video=document.createElement('video');video.src=post.media;video.controls=true;video.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(video);}else{const img=document.createElement('img');img.src=post.media;img.alt=post.title||'';img.style.cssText='max-width:100%;display:block;margin-top:8px';card.appendChild(img);}}
  const stamp=document.createElement('span');stamp.className='tiny';stamp.textContent=post.date||'';card.appendChild(stamp);return card;
 }
