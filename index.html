@@ -263,29 +263,50 @@ body[data-theme="dark"] .cm-auth-actions button,body[data-theme="dark"] .cm-admi
 <link href="./favicon.gif" rel="icon" type="image/gif"/>
 
 <style id="cm-category-scroll-adjustment">
-/* Inicio queda libre; las demás categorías tienen una ventana más alta con scroll propio. */
+/* Todas las secciones tienen una ventana de tamaño uniforme y moderado. */
+main.screen {
+  min-height: 760px !important;
+  box-sizing: border-box !important;
+}
+main.screen:not(:has(> .page.active[data-section="inicio"])) {
+  height: 760px !important;
+  min-height: 760px !important;
+  max-height: 760px !important;
+  overflow: hidden !important;
+}
 main.screen > .page.active:not([data-section="inicio"]) {
-  height: 1000px !important;
+  height: 100% !important;
+  min-height: 0 !important;
   max-height: none !important;
-  min-height: 900px !important;
-  overflow-y: auto;
-  overflow-x: hidden;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #bd8cc9 transparent;
   padding-right: 10px;
 }
-main.screen > .page.active[data-section="inicio"] {
-  height: auto;
-  max-height: none;
-  min-height: 0;
-  overflow: visible;
+main.screen:has(> .page.active[data-section="inicio"]) {
+  height: auto !important;
+  min-height: 760px !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
-@media (max-width: 600px) {
-  main.screen > .page.active:not([data-section="inicio"]) {
-    height: 850px !important;
-    max-height: none !important;
-    min-height: 780px !important;
+main.screen > .page.active[data-section="inicio"] {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+@media (max-width: 700px) {
+  main.screen { min-height: 680px !important; }
+  main.screen:not(:has(> .page.active[data-section="inicio"])) {
+    height: 680px !important;
+    min-height: 680px !important;
+    max-height: 680px !important;
+  }
+  main.screen:has(> .page.active[data-section="inicio"]) {
+    min-height: 680px !important;
   }
 }
 </style>
